@@ -451,3 +451,26 @@ An initial broad discovery invocation incorrectly imported that standalone scrip
 its failed v5 receipt is retained, and corrected unit-only v6 passed all 41 tests.
 The reproduction guide now correctly distinguishes running raw reconstruction
 from the not-yet-started full comparison. No active parser source was edited.
+
+### Capacity preflight before full comparison
+Saved `comparison-capacity-preflight-v1.json`: observed free space minus remaining
+raw reconstruction growth and one complete comparison-run set projects
+59,572,719,194 bytes remaining. Comparison fits with the 16 GiB reserve;
+a further full uncompressed output staging copy does NOT. Expected 679 run
+files fit the observed 1024 descriptor soft limit. Recheck before execution.
+Final assembly must use another approved storage location or a bounded
+stream-to-compressed-chunks workflow rather than assume whole-section staging
+fits. No source or temporary files were deleted; no cleanup is authorized.
+
+### Bounded direct fixed-section compression
+Added `compress_fixed_stream.py` to avoid a complete uncompressed staging copy.
+It reads at most one million fixed records per chunk, validates framing and
+expected whole-source count/hash, writes new zstd files, and independently
+verifies each compressed/logical chunk. Partial files remain on failure, but
+no section receipt is emitted on source-identity failure. It does not establish
+canonical ordering, raw-chain equality, manifest identity or a logical root.
+Output and key-image synthetic tests cover reproducibility, chunk boundaries,
+round-trip verification, framing/hash errors, bounds and overwrite rejection.
+Unified runner now passes 43 tests: `preparation-runner-v8.log/.exit` (0).
+No actual full section was compressed. Compressed output still consumes disk;
+recheck capacity before final assembly. Active reconstruction files unchanged.
