@@ -440,3 +440,14 @@ ResourceWarning treated as an error. Receipt:
 `compressed-chunk-verifier-tests.log`. This is chunk integrity only; expected
 network/anchor/root and full section counts/order still belong to the eventual
 whole-package acceptance check. No real package or root was approved.
+
+### Unified preparation runner coverage
+The documented preparation runner now includes all 41 Python unit tests, including
+manifest parsing, compressed-chunk checks, fast envelopes and comparison helpers.
+ResourceWarning is treated as an error. The runner passed; receipt:
+`preparation-runner-v7.log/.exit` (0). Standalone cutoff-index integration remains
+a separate binary-dependent command, with its earlier successful proof unchanged.
+An initial broad discovery invocation incorrectly imported that standalone script;
+its failed v5 receipt is retained, and corrected unit-only v6 passed all 41 tests.
+The reproduction guide now correctly distinguishes running raw reconstruction
+from the not-yet-started full comparison. No active parser source was edited.

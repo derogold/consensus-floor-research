@@ -1,6 +1,7 @@
 # Reproduce the private preparation
 
-Status: commands for the current tools; the full-data comparison is still running.
+Status: commands for the current tools; raw reconstruction is running. The
+full-data comparison has not started.
 Do not interpret this runbook as a successful final package receipt. Work on an
 approved development host, not the runtime host. Use the preserved read-only
 checkpoint and private storage; never run against a mutable live database.
