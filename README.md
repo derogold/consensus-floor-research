@@ -9,6 +9,7 @@ Goal: make a node starting immediately after block 2,700,000 suitable for safe m
 - [Development brief](docs/consensus-floor-delivery.md)
 - [Snapshot format](docs/consensus-snapshot-v1.md)
 - [Implementation acceptance criteria](docs/consensus-floor-acceptance.md)
+- [Node test skeletons — not yet run](docs/implementation-test-skeletons.md)
 - [Historical decisions and evidence](docs/consensus-floor-history-2026-11-27.md)
 
 Later decisions in the progress record supersede earlier research requirements. In particular: the existing archive is authoritative; no external archive is required. Data handoff does not wait for a full implementation test campaign.
@@ -21,6 +22,19 @@ Implementation and codec code belong in [derogold-core](https://github.com/derog
 The original codec specification was merged in core PR #6 on 20 September 2026. These documents were extracted from Kobe's core-floor-plan branch at commit 0f3ff72d. Historical copies in core remain for provenance; do not treat them as the current research home.
 
 ## Progress
-One of two historical transaction sections is verified: spent keys. The whole-source output comparison passed; the exact floor output export and independent check are next. This is 50% by section count, not a time estimate or mining-readiness claim.
+The floor-only output export is complete: 678,335,340 records, 63,763,521,960
+bytes before compression. Canonical sorting is merging its completed batches.
+Independent reconstruction from raw archived blocks is running; complete output
+equality has **not** been established yet. The spent-key section retains its
+previous full-stream comparison proof.
 
-The sole malformed spent-key entry was discovered during extraction, before the subsequent comparisons. Those comparisons found no new mismatches.
+The reward and difficulty windows have been checked, a candidate consensus
+record has been assembled, and bounded-memory root hashing matches the existing
+core golden vector. Synthetic rejection fixtures and explicit node-development
+test skeletons are available. No final manifest, approved root or floor package
+is ready yet. These are milestone facts, not a mining-readiness percentage.
+
+A pre-activation transaction-list difference was traced to the existing
+historical validation rules, and the reconstruction tool was corrected. No
+archive data or daemon consensus rule was changed. Detailed evidence, corrections
+and remaining work are in the progress document above.

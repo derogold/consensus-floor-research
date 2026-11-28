@@ -2,6 +2,17 @@
 
 State is immediately after block 2,700,000; the first block to validate is 2,700,001. DeroGold’s archive is the source of truth. A later checkpoint of the same database is a useful cross-check, not an independent chain history. For the final extraction check, derive the same logical records by a separate path from archived blocks. No outside archive is required. No public floor release or activation is authorized.
 
+## Latest summary (supersedes earlier milestone wording below)
+- Full cutoff selection completed and hashed; canonical merge is running.
+- Full independent reconstruction is running under the existing historical rules;
+  complete equality is pending. Bounded 0–10,000 comparison passed.
+- Reward-size and retarget windows verified; candidate consensus record assembled.
+- Preparation test suite, rejection fixtures and implementation skeletons saved.
+- Final package/root, full output comparison and final handoff remain unfinished.
+
+Earlier sections retain the evidence trail, including corrected assumptions.
+Use the later dated findings and this summary for current status.
+
 ## Measured progress
 One of the two historical transaction sections is verified (50% by file count, not elapsed effort or consensus readiness).
 - Spent keys: 620,750,520 records (27,313,022,880 canonical bytes). Excluded 2,693,311 later records in the advanced archive. Complete decoded streams matched. One malformed legacy entry had already been found during extraction, before the comparison; its height 225,948 was established by raw transaction evidence and the reverse index. Permit only that exact entry/value. Zero new mismatches. Receipt SHA-256: 10fc37ffaab92a43ceb73115e7fe90e42fd107193548ae80104aea79901f1bd4.
