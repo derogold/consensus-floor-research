@@ -249,3 +249,16 @@ artifacts. It explicitly labels the handoff INCOMPLETE and lists pending full
 reconstruction, output equality, canonical verification and final packaging.
 It does not bless a root or substitute for the source lineage of each proof.
 Reproduction tools are committed in core at `8b87b326`.
+
+### Deterministic packaging preparation
+Added a bounded-memory fixed-record chunker for outputs (94 bytes) and spent
+key images (44 bytes). It creates a new staging directory only, checks exact
+source byte/count agreement and record framing, preserves record boundaries,
+and writes per-chunk counts/SHA-256 plus the concatenated logical SHA-256.
+It does not claim canonical-order verification or final manifest acceptance.
+
+Three tests passed: different chunk boundaries reconstruct identical logical
+bytes/hashes; bad size/magic and destination overwrite reject; reassembled core
+golden-vector sections retain the expected package-independent logical root.
+Receipt: `chunk-tests.log`. No full-data chunking has started; avoid duplicating
+large data while merge/reconstruction are still running and space is reserved.
