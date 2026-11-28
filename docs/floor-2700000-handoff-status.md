@@ -415,3 +415,14 @@ Receipt: `baseline-vs-fast-complete-prefix.json`. This extends backend-equivalen
 proof beyond the small trial, including encountered historical inclusion cases.
 It is still not the independent raw-versus-output-index full-section comparison.
 V3 continues beyond that prefix; no baseline or temporary files were deleted.
+
+### Manifest reader preparation
+Added a bounded private v1 manifest reader: 1 MiB file limit, bounded strings and
+chunk count, exact framing, safe ordered descriptors and canonical re-encoding.
+Three tests pass: existing core golden manifest round-trip; rejection at every
+truncation point; rejection of bad magic/version, trailing bytes and oversized
+input. Receipt: `manifest-parser-tests.log`.
+The reader parses claims only. It does not trust a supplied root or approve
+chunk contents; final package verification still must bind expected identity,
+verify compressed/logical chunks and recompute the complete logical root.
+No active reconstruction modules or frozen format documents were changed.
