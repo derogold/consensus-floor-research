@@ -177,3 +177,16 @@ Full reconstruction restarted from genesis into new `raw-full-v2-*` artifacts in
 tmux `francis:raw-full-rebuild-v2`. The failed first run remains preserved. Sorting
 continues separately. This resolves this specific tool stop; full reconstruction
 and equality proof are still pending.
+
+### Streaming logical-root primitive verified
+Added `stream_logical_root.py` to the core preparation tools. It hashes the
+DGSTATE1 header followed by the three canonical sections without loading the
+whole dataset into memory. Tests read the existing core cryptotest golden byte
+vectors and reproduce its expected root exactly with buffer sizes 1, 7, 94 and
+8192 bytes. Header bounds and exclusion of transport metadata also pass.
+Receipt: `stream-root-tests.log` (three tests passed).
+
+This is a hashing primitive, not an acceptance validator: section counts/order,
+anchor identity and independent equality still require their own proofs. No
+actual floor logical root has been computed yet. Running reconstruction uses
+unchanged parser files during this hashing-tool addition.
