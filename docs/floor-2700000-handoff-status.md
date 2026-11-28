@@ -494,3 +494,18 @@ decodes to 61 timestamps, 61 cumulative-work values and 100 reward sizes.
 This proves framing only; prior window chain proofs remain separately required.
 Unified runner passes 45 tests: `preparation-runner-v10.log/.exit` (0).
 No active raw-reconstruction module or frozen document changed.
+
+### Integrated private-package verifier prototype
+Added `verify_private_package.py`, composing strict manifest parsing, caller-bound
+network/genesis/anchor identity and expected root, contiguous descriptor layout,
+compressed/logical chunk checks, output ordering and gap-free indexes across
+chunks, sorted unique spent keys with cutoff-height checks, consensus framing
+and expected consensus-byte identity, exact counts and recomputed logical root.
+Use only immutable private directories. Chunk decoding is bounded by the
+128 MiB verifier policy. It is not a daemon importer or chain provenance proof.
+Synthetic end-to-end tests accept a valid package and reject wrong identity,
+root or consensus hash, corrupt chunks, self-consistent duplicate output records
+(including duplicates across chunk boundaries), and a forged claimed root even
+when the caller supplies that claim as expected. All 48 preparation tests pass:
+`preparation-runner-v11.log/.exit` (0). Real dataset verification has not run;
+independent raw equality and trusted final root approval remain separate gates.
