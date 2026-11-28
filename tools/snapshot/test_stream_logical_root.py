@@ -1,7 +1,7 @@
 import io,re,unittest
 from pathlib import Path
 from stream_logical_root import logical_root,state_header
-SOURCE=Path(__file__).resolve().parents[2]/"src/cryptotest/main.cpp"
+SOURCE=Path(__file__).with_name("golden_vectors.txt")
 text=SOURCE.read_text()
 def vector(name):
  match=re.search(r"const std::string "+name+r"\s*=\s*((?:\s*\"[^\"]*\")+)\s*;",text)
