@@ -273,3 +273,19 @@ or reconstruction throughput. Receipt: `fast-raw-hash-benchmark-v2.json`.
 The running reconstruction is unchanged. Before adoption, require byte-identical
 end-to-end bounded reconstruction and a safe continuation/restart plan; no
 mid-run helper replacement or unrecorded source change is permitted.
+
+### End-to-end acceleration result: do not restart for this alone
+The explicit optional native-hash entry point reconstructed blocks 0–10,000
+and produced a byte-identical 26,637,814-byte stream (283,381 outputs) to the saved
+baseline. `cmp` passed; receipt `native-first10001-job.log`, exit 0.
+Whole-pipeline time was 22.11 seconds versus the earlier 24.48-second baseline.
+These are non-isolated runs, so the modest difference is not a controlled speedup
+claim. The 37x hash microbenchmark does not translate into a similar end-to-end
+improvement; archive decoding and other work dominate this sample.
+
+Decision: leave the already-progressing full reconstruction unchanged rather
+than lose progress for this small measured gain. Optional entry point is saved
+for future controlled runs; it does not alter baseline modules on disk.
+Preparation suite now includes chunking tests: 2 key tests plus 27 suite tests
+passed (`preparation-suite-v2.log`, exit 0). Actual private output equality and
+final package approval remain unfinished.
