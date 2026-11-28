@@ -21,3 +21,71 @@ Leo narrowed the **data handoff**: no extended sync/mining/wallet test campaign 
 Kobe evidence directory: /data-nvme3/private-floor-research-2700000. See floor-evidence-receipt-v1.json, archive-v6.result, images-archive-v6.log, output-compare-v2.log/.exit/.sha256 and the boundary fixture scripts. From that directory run sha256sum -c output-compare-v2.sha256 to verify the saved output comparator receipt. See consensus-floor-history-2026-11-27.md for extraction lineage and repair details.
 
 Public bootstrap (separate deliverable): the DB archive ending at block 2,973,819 restored and caught up to the matching reference hash at 2,999,033. Published and checked by external byte-range request; old public file removed and retained privately for rollback. Leo cancelled the redundant second offline restore. The live private archive status endpoint has timed out; last detected block is not a verified current tip. Saved checkpoint reads remain usable. Automated Telegram notifications were muted; status is on request.
+
+## Cutoff exporter implementation progress — 28 November 2026
+
+Local development source: `core-floor-plan/tools/snapshot/` on Kobe (not yet committed/published). Added strict archive key/value decoders, a sorted transaction-hash cutoff index, a read-only RocksDB exporter and a bounded-memory external sorter. These are preparation tools, not a floor-node implementation.
+
+- Cutoff lookup built from the saved inclusive-height transaction stream: 31,263,053 unique hashes; 1,000,417,696 bytes; SHA-256 `f09dd59b157f5362c7ed022889a656aace3475dafe45863c50f7bd1d287cf7e9`.
+- Decoder tests passed, including nine saved archive outputs matched to raw-block output keys/positions.
+- Synthetic DB selection test retained the two included transaction hashes and excluded a third; exact DGOUT001 bytes matched. Height-boundary validation is tested separately in the cutoff-index builder. This is not an independent proof of the full transaction-height lookup.
+- Bounded live checkpoint read: 1,000 outputs decoded and exported successfully.
+- Full read-only export started in tmux `francis:floor-output-export`; receipts/logs are `floor-output-export.*` in the private evidence directory. It produces `outputs-h2700000.unsorted.partial`. A successful exit and checksum are required before sorting. No scheduler or notification job was created.
+- External sorter tests passed for multi-run numeric ordering, integer boundaries, duplicate rejection, truncation, bad magic, empty input and overwrite refusal. Full-data sorting has not started.
+
+Output absence from the cutoff hash set currently means exclusion; the independent raw-block comparison must catch missing pre-floor transactions. Do not interpret exporter success alone as completeness proof. No final package/root exists yet.
+
+### Independent reconstruction tooling
+Local core commits `b8032680` and `7a10d470` preserve the exporter/sorter and independent v1 transaction parser. A separate system-nettle Keccak helper now reproduces transaction identities: empty/abc known vectors pass, and all 12 transaction hashes in the saved height-225948 fixture match the block transaction list in order. Those transactions decode to 246 outputs. This is bounded fixture evidence only.
+
+Remaining reconstruction dependencies: raw DB envelope decoding, version-aware block/parent-block traversal, miner transaction extraction, transaction-order verification, and per-amount global index assignment from genesis through H. Then compare complete canonical records. In particular, merge-mined block versions have a parent transaction before the chain miner transaction; searching for byte patterns is not an acceptable general parser.
+
+### Genesis reconstruction comparison passed
+The independent reader traversed saved checkpoint blocks 0–1,000 inclusive,
+verified transaction IDs/order and reconstructed 73,492 outputs with global
+indexes derived from chain order. Point lookup of every reconstructed record
+matched the complete archived output value: 73,492 matches, zero mismatches.
+This covers that range only; it is not a full-chain completeness claim.
+
+Eight-run external sorting of the reconstructed sample passed. A separate
+structural reader confirmed numeric ordering and gap-free per-amount indexes.
+Sorted sample: 6,908,248 bytes; SHA-256
+`d1e58aed5d1cf6f8914cd6bfcd05f598906c27cfc0ec6b9e13f13505e15797a5`.
+Receipts: `rebuilt-first1001-compare.log/.exit`,
+`raw-first1001-structure.json`, `raw-first1001-sort.log/.exit`.
+An early parent transaction with version zero was observed and handled according
+to the core BaseTransaction serialization; normal chain transactions remain v1.
+Full reconstruction still needs a measured performance pass and historical-format
+coverage before starting the complete comparison. Full cutoff export continues
+separately in tmux.
+
+### Full selection completed; independent reconstruction started
+The cutoff exporter finished scanning 681,885,843 checkpoint output rows,
+retaining 678,335,340 and excluding 3,550,503 rows absent from the cutoff lookup.
+Unsorted output size: 63,763,521,960 bytes. At this update the wrapper is still
+hashing the file; do not consume it until its exit receipt is zero and checksum
+exists. This checkpoint count differs from the older 679,101,822-row source
+comparison and must not be presented as the same source scope.
+
+The 0–10,000 independent reconstruction trial produced 283,381 outputs, all
+matching the archive exactly. Reconstruction took 24.48 seconds, maximum RSS
+26,232 KiB. This early-chain sample does not estimate spam-era throughput.
+Targeted reads at 22 heights passed across major versions 1–7, including upgrade
+boundaries. Historical merge-tag lookup retains the first parsed tag even if
+later metadata parsing fails; the independent reader now matches that existing
+core behaviour. No consensus implementation was changed.
+
+Full raw reconstruction is running in tmux `francis:raw-full-rebuild`, reading
+blocks 0–2,700,000 inclusive from the preserved checkpoint. Logs:
+`raw-full-reconstruction.log`, `raw-full-stream.log`, `raw-full-time.log`.
+Completion: `raw-full-reconstruction.exit` must be zero, followed by the output
+checksum receipt. Source/tool hashes: `raw-full-tools.sha256`. Output is private,
+unsorted, and not a completed package. Any parser error stops the pipeline;
+inspect the failing height before retrying to a new destination. No automatic
+retry, scheduler or Telegram alerts were installed.
+
+Disk sequencing: sorting the 63.8 GB export requires roughly 127.6 GB extra
+for runs and sorted output; raw reconstruction adds roughly another 63.8 GB.
+Do not start a second full sort without rechecking free space and deciding how
+to retire verified temporary runs. Neither the source archive nor evidence
+receipts are cleanup candidates.
