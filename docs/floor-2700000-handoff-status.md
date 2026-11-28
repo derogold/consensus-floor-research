@@ -208,3 +208,19 @@ median for a nearby window) are NOT consensus reward-size proofs and must not
 populate the snapshot consensus section. This correction does not itself change
 already checked emission amounts, but future reward checks must use the correct
 window and effective full-reward-zone clamp.
+
+### Cached difficulty-window proof
+Read the actual cached timestamps and cumulative difficulties at H-60 through H
+(61 blocks). All identities/timestamps match the saved linked header evidence;
+every adjacent cumulative-work delta matches the corresponding header difficulty.
+The reconstructed retarget gives H+1 difficulty 7,339,552, matching the chain.
+Receipt: `difficulty-window-verified.json`, `difficulty-window-proof.exit` = 0.
+Together with the raw-verified 100 reward sizes, the needed rolling-window input
+values are now captured; final consensus-record assembly remains pending.
+
+Specification freeze still needs an explicit definition of the consensus-record
+`anchor_raw_block_hash` field (algorithm and exact preimage). The current document
+only calls it hash32, which is insufficient to distinguish the chain block ID
+from a hash of serialized block bytes. Do not silently populate this ambiguous
+field from one of those values. Resolve/document the codec contract before final
+root construction; no byte-format change is assumed by this observation.
