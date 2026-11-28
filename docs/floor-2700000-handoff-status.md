@@ -348,3 +348,18 @@ with canonical hash `d1e58aed5d1cf6f8914cd6bfcd05f598906c27cfc0ec6b9e13f13505e15
 receipt `direct-compare-first1001.json`. Full comparison has NOT started: wait for
 both completed reconstruction and canonical structural verification receipts.
 Recheck disk space before creating runs. No cleanup or deletion was performed.
+
+### Comparison wrapper integration tests
+Ran the complete gated comparison wrapper against a separately labelled bounded
+73,492-record fixture. It produced the correct final count/hash receipt. Then
+repeated with an intentionally incorrect expected canonical hash: record equality
+still passed, but the wrapper rejected the identity check and created NO final
+acceptance receipt. The intermediate `.comparison` is intentionally retained and
+must never be treated as final acceptance.
+
+Receipts: `comparison-wrapper-fixture.log/.exit` (0),
+`comparison-badidentity.log/.exit` (1, expected). Test directories are named
+`comparison-wrapper-fixture-v1` and `comparison-wrapper-badidentity-v1`, with
+SCOPE.txt explicitly saying bounded fixture only. Their synthetic completion
+markers are not the real full-data job markers. This closes the wrapper’s
+positive and final-identity negative tests; full-data comparison is still pending.
