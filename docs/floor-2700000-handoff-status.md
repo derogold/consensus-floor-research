@@ -426,3 +426,17 @@ The reader parses claims only. It does not trust a supplied root or approve
 chunk contents; final package verification still must bind expected identity,
 verify compressed/logical chunks and recompute the complete logical root.
 No active reconstruction modules or frozen format documents were changed.
+
+### Read-only compressed chunk verification
+Added a verifier for immutable private package directories. It checks compressed
+size/hash before decompression, bounds decompressed bytes against the descriptor,
+and verifies exact logical size/hash. It rejects traversal, symlink components,
+wrong sizes/hashes and output exceeding the declared bound. Operational chunk
+limit defaults to 128 MiB, fitting the current one-million-record staging plan;
+this is a verifier policy parameter, not a change to frozen record encoding.
+
+Integration test passed for a valid zstd chunk and injected failure cases with
+ResourceWarning treated as an error. Receipt:
+`compressed-chunk-verifier-tests.log`. This is chunk integrity only; expected
+network/anchor/root and full section counts/order still belong to the eventual
+whole-package acceptance check. No real package or root was approved.
