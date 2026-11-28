@@ -3,7 +3,7 @@
 State is immediately after block 2,700,000; the first block to validate is 2,700,001. DeroGold’s archive is the source of truth. A later checkpoint of the same database is a useful cross-check, not an independent chain history. For the final extraction check, derive the same logical records by a separate path from archived blocks. No outside archive is required. No public floor release or activation is authorized.
 
 ## Latest summary (supersedes earlier milestone wording below)
-- Full cutoff selection completed and hashed; canonical merge is running.
+- Full cutoff selection, canonical merge and complete structural verification passed.
 - Full independent reconstruction is running under the existing historical rules;
   complete equality is pending. Bounded 0–10,000 comparison passed.
 - Reward-size and retarget windows verified; candidate consensus record assembled.
@@ -373,3 +373,19 @@ The bounded decompressor was intentionally stopped after the prefix; this was no
 a new whole-file zstd integrity test or another full spent-key audit.
 Two codec tests pass against the core golden vector and malformed/boundary cases.
 The previous full-stream spent-key evidence remains authoritative and unchanged.
+
+
+### Canonical output section structurally verified
+Full sort wrapper exited 0. All 678,335,340 records (63,763,521,960 bytes)
+passed framing, numeric order, uniqueness and gap-free per-amount indexes.
+Canonical section SHA-256:
+`807eb27e38d38e3084004efb8eb7fe1e246be38e61e310061fab2bf7dd139376`.
+Receipt: `floor-output-sorted-structure.json`. Its raw_chain_equivalence remains
+NOT_CHECKED until independent reconstruction and complete comparison finish.
+
+Saved 19 deterministic rank-spaced output fixtures including first/last and
+midpoint, with byte offsets and per-record hashes. All round-trip through the
+core C++ codec, and each complete value matches its archive output-cache row.
+Files: `canonical-output-position-fixtures.bin/.json`,
+`canonical-position-codec.log`, `canonical-position-cache.log`. This is developer
+fixture coverage, not a random sample or a substitute for complete equality.

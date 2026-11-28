@@ -23,7 +23,7 @@ The original codec specification was merged in core PR #6 on 20 September 2026. 
 
 ## Progress
 The floor-only output export is complete: 678,335,340 records, 63,763,521,960
-bytes before compression. Canonical sorting is merging its completed batches.
+bytes before compression. Canonical sorting and the full structural check have passed.
 Independent reconstruction from raw archived blocks is running; complete output
 equality has **not** been established yet. The spent-key section retains its
 previous full-stream comparison proof.
