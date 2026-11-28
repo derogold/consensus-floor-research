@@ -518,3 +518,14 @@ a spend exactly at the floor is accepted. All 50 preparation tests pass:
 `preparation-runner-v13.log/.exit` (0). Existing core codec golden output has
 global index 7, so it is not a valid complete-section fixture; golden codec/root
 checks remain separate from these synthetic complete-package checks.
+
+### Materialized synthetic package fixtures
+Saved `package-acceptance-fixtures-v1/` in the private evidence directory.
+It contains a valid three-section package and a deliberately invalid package
+with duplicate output indexes but self-consistent chunk hashes and root.
+Each includes explicit test-only expected inputs; `SCOPE.txt` states these are
+synthetic development fixtures, not real chain data or an approved floor root.
+`receipt.json` records all fixture file hashes and observed acceptance/rejection.
+The valid fixture passed; the invalid fixture failed `output order/index`.
+These small transport-level fixtures can accompany final developer handoff;
+never use their test identities/roots as production trust inputs.
