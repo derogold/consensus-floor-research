@@ -389,3 +389,18 @@ core C++ codec, and each complete value matches its archive output-cache row.
 Files: `canonical-output-position-fixtures.bin/.json`,
 `canonical-position-codec.log`, `canonical-position-cache.log`. This is developer
 fixture coverage, not a random sample or a substitute for complete equality.
+
+### Consolidated preparation regression and active-source audit
+Regression v4 passed: 2 key tests plus 37 Python suite tests, the separate cutoff
+builder integration checks, and byte/hash verification of all three frozen
+format documents. ResourceWarning is treated as an error. Receipts:
+`preparation-regression-v4.log/.exit` (0).
+Compression round-trip tests now cover repeatable zstd output, exact logical
+bytes, altered-input rejection and refusal to overwrite destinations. These are
+bounded synthetic tests; no full package compression has been run.
+
+The complete `raw-full-v3-tools.sha256` check passed while reconstruction was
+running: binary and all baseline/optional parser sources remain exactly the
+recorded versions. This validates reproducibility provenance, not full dataset
+equality. The existing source bundle remains its specifically named older
+revision; refresh the bundle at final handoff rather than relabeling it.
