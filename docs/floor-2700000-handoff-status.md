@@ -224,3 +224,17 @@ only calls it hash32, which is insufficient to distinguish the chain block ID
 from a hash of serialized block bytes. Do not silently populate this ambiguous
 field from one of those values. Resolve/document the codec contract before final
 root construction; no byte-format change is assumed by this observation.
+
+### Portable preparation fixtures and evidence catalog
+Created nine deterministic synthetic output-stream fixtures: valid, truncated,
+trailing bytes, wrong magic, duplicate, missing index, reordered amounts,
+nonzero first index and empty. All expected accept/reject outcomes were observed;
+fixture bytes, SHA-256 and outcomes are in
+`output-negative-fixtures-v1/fixtures.json`. These exercise stream structure,
+not the unimplemented package importer or consensus/wallet behaviour.
+
+`preparation-evidence-catalog-v1.json` records hashes/sizes of 19 bounded evidence
+artifacts. It explicitly labels the handoff INCOMPLETE and lists pending full
+reconstruction, output equality, canonical verification and final packaging.
+It does not bless a root or substitute for the source lineage of each proof.
+Reproduction tools are committed in core at `8b87b326`.
