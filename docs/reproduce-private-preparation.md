@@ -138,3 +138,10 @@ package and `expected-test-inputs.json`. Its sibling `duplicate-output` must
 fail. Their test roots are not production trust anchors. CLI receipts:
 `package-verifier-cli-fixture-v1.json` and
 `package-verifier-cli-negative-v1.stdout/.stderr` (empty stdout on rejection).
+
+
+## Deterministic whole-package assembly
+
+ takes a private JSON configuration containing trusted source paths, exact SHA-256 identities, record counts, and the frozen manifest metadata. It refuses a non-empty destination, compresses fixed-record sections in deterministic single-threaded zstd chunks, encodes the manifest, computes the logical root, and runs the independent full-package verifier before writing an acceptance receipt. Source files are read-only and blockchain data is never stored in this repository.
+
+The synthetic round-trip regression is part of . A real package is accepted only when  reports both deterministic assembly and full verifier PASS against separately trusted inputs.
