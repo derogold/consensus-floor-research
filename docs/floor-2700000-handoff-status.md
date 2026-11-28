@@ -190,3 +190,21 @@ This is a hashing primitive, not an acceptance validator: section counts/order,
 anchor identity and independent equality still require their own proofs. No
 actual floor logical root has been computed yet. Running reconstruction uses
 unchanged parser files during this hashing-tool addition.
+
+### Reward-size field correction verified
+Do not use RPC `block_size` as the consensus reward-window size. Core computes
+`coinbaseTransactionSize + cumulativeSize`, passes it to `pushBlock`, stores it
+as CachedBlockInfo.blockSize, and reads that field in getLastBlocksSizes. RPC
+reports the explorer block size instead. At H the cache/transaction sum is 315
+bytes while the RPC size is 434 bytes.
+
+Reconstructed all 100 reward sizes for heights 2,699,901–2,700,000 directly from
+raw miner transaction lengths plus ordinary transaction lengths. Every value
+matches its cached reward size. The window median is 349 bytes. Receipt:
+`reward-size-window-verified.json`; executable proof:
+`tools/snapshot/verify_reward_size_window.py`; exit 0.
+Earlier RPC-derived size-window observations (including the reported 468-byte
+median for a nearby window) are NOT consensus reward-size proofs and must not
+populate the snapshot consensus section. This correction does not itself change
+already checked emission amounts, but future reward checks must use the correct
+window and effective full-reward-zone clamp.
