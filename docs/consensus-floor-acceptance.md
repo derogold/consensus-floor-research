@@ -1,6 +1,6 @@
 # Floor 2,700,000 development acceptance contract
 
-Status: frozen for implementation on the development branch. This document does not authorize a release or public floor package.
+Status: implementation acceptance requirements; private data-handoff scope is narrowed below by Leo’s 28 November decision. This document does not authorize a release or public floor package. The final schema revision and package root are not yet frozen.
 
 ## Immutable identity
 
@@ -10,6 +10,23 @@ Status: frozen for implementation on the development branch. This document does 
 - First normally validated block: `2700001`.
 - Node metadata: `node_mode=snapshot`, `history_floor=2700000`, `consensus_valid_from=2700001`, format `derogold-consensus-snapshot-v1`, and the compiled approved logical root.
 - The approved logical root is package-independent. URLs, mirror names, paths, compression, compressed hashes, signatures, source host and creation time cannot alter it.
+
+## Data handoff versus implementation testing
+
+The current deliverable is the private floor dataset, reproducible extraction and
+comparison evidence, precise format/anchor contract, representative fixtures and
+implementation acceptance tests or explicit test skeletons. It does **not** wait
+for an extended sync/mining/wallet/reorg campaign or production importer.
+The existing archive is authoritative; an outside archive is not required.
+Separately decoding raw archived blocks provides an independent extraction path,
+not an independently sourced chain and not full signature/PoW consensus replay.
+The spent-key section already has its documented full-stream comparison; do not
+reopen an additional replay campaign for it as an unstated handoff prerequisite.
+
+The node-behaviour fixtures and checks below remain development/activation gates.
+Missing implementation evidence must be labelled pending, never passed or
+required merely to hand over the data. Latest decisions and measured evidence
+are in `floor-2700000-handoff-status.md`.
 
 ## Required private fixtures
 
@@ -29,7 +46,7 @@ Every fixture has canonical input bytes, expected result/error code, exporter/ve
 ## Acceptance tests
 
 ### Exporter and verifier
-- Two independent archive sources or one archive plus a genesis replay yield identical section counts and logical root. Copies/checkpoints of one database do not satisfy independence.
+- For this handoff, canonical output extraction must agree with a separately decoded raw-block reconstruction from the authoritative archive. Record the spent-key comparison’s actual source lineage. Related copies are not independent histories; do not describe raw decoding as full consensus replay.
 - Every output tuple and every spent key image plus spend height compares exactly, not by totals or samples.
 - Re-running an exporter at the same state with the same format yields identical logical bytes and root; chunking/compression changes leave the root unchanged.
 - The verifier checks all bytes before database mutation and rejects every corrupt-package fixture fail-closed.
@@ -57,4 +74,4 @@ Every fixture has canonical input bytes, expected result/error code, exporter/ve
 
 ## Handoff evidence
 
-Implementation begins only when the private handoff contains: frozen schema and parser limits; exporter/verifier source; independently reproduced counts/root; immutable chunks plus manifest receipts; all fixtures above; executable acceptance tests or exact test skeletons; measured sizes; reproducible commands; source provenance; and a deviation log with no unresolved consensus-critical discrepancy.
+Data handoff requires: frozen schema and parser limits; exporter/verifier source; the agreed output comparison and spent-key evidence; immutable chunks, manifest and root receipts; representative data fixtures; executable preparation tests and exact implementation test skeletons; measured sizes; reproducible commands; source provenance; and an explicit deviation log. Full node-behaviour fixtures above remain pending implementation and must pass before activation; they do not delay private data delivery.
