@@ -303,6 +303,20 @@ Fields:
 - `uint16 block_size_count`, followed by `uint64` block sizes;
 - `hash32 anchor_raw_block_hash`.
 
+Definition clarified 28 November 2026 for the private v1 handoff: this field is
+SHA-256 of the exact serialized block blob stored in `RawBlock.block` at the
+anchor height. Hash the decoded blob bytes, not the archive vector envelope,
+not hex text, and not the ordinary transaction blobs stored alongside it. This
+is a provenance digest, NOT the CryptoNote chain block ID; the manifest
+`anchor_hash` separately carries that ID. Keep the raw blob as a private
+fixture so a verifier can reproduce the digest. This clarification changes no
+record layout and no node consensus rule.
+
+For mainnet H=2,700,000: timestamps and cumulative difficulties contain the
+61 entries H-60 through H; reward sizes contain 100 entries H-99 through H.
+All arrays are oldest-first. Reward sizes are cached cumulative transaction
+sizes (miner transaction plus ordinary transactions), not RPC block sizes.
+
 Canonical order is ascending `anchor_height`. Duplicates are invalid.
 
 This v1 record carries the initial rolling windows. Later PRs may add native
