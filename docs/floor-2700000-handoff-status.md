@@ -313,3 +313,24 @@ return is now explicit, removing the fixture-include compiler warning; exporter
 and synthetic DB fixture both passed -Wall/-Wextra/-Werror syntax checking.
 The completed export and active jobs retain their original source/binary
 receipts, not this newer revision. No running reconstruction parser changed.
+
+### Envelope acceleration adopted with preserved baseline
+Profiling blocks 0–1,000 showed archive-envelope decoding consumed 12.5 of 14.2
+profiled seconds. A specialized uint8-varint decoder avoids per-byte Reader calls
+while retaining canonical/overflow/truncation checks. Its 0–10,000 reconstruction
+was byte-identical to the baseline and took 9.935 seconds (earlier baseline 24.48s;
+non-isolated timing). It also decoded 24 selected historical envelopes exactly
+like the baseline, covering all block versions, upgrade boundaries and both
+observed legacy inclusion cases. Proof: `fast-envelope-historical-proof.json`.
+
+Adopted the explicit fast-envelope entry point without editing baseline modules.
+The old v2 process was intentionally terminated by exact verified PID/cmdline;
+its partial output and receipts remain intact (exit 143 is intentional, not a
+new data fault). Receipt: `raw-v2-retirement.json`. Full v3 reconstruction starts
+again at genesis in tmux `francis:raw-full-rebuild-v3`, writing new private
+`raw-full-v3-*` files and recording all backend/source hashes. No archive data,
+consensus rules, running node or notification settings changed.
+
+The canonical merge completed all 678,335,340 records (63,763,521,960 bytes).
+The wrapper is now checking full-stream structure and computing its checksum;
+no final sort-wrapper completion receipt has been observed yet.
