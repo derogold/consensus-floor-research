@@ -1,34 +1,39 @@
 {
-  "scope": "private Kobe validation; daemon implementation remains local and unpushed",
-  "floor_height": 2700000,
-  "package_logical_root": "84cce5cbedb29fce54a37a18402da45a0d396b8b1a198ce9dffe4f910bea5c17",
-  "observed": {
-    "synced_getinfo_height": 2999335,
-    "top_block_index_used_for_three_node_comparison": 2999333,
-    "top_block_hash": "6092337fb98fa494625ff01cd9dad23d822dc2ef6b5fd49d4bf3036517788395",
-    "top_hash_matches": ["compact floor node", "signaling node", "dego.bot.tips"],
-    "node_bytes": 46000806016,
-    "floor_state_bytes": 43930931596,
-    "post_floor_rocksdb_bytes": 2069870222,
-    "floor_files": {
-      "public-keys.bin": 21706730900,
-      "spent-key-images.bin": 19864016660,
-      "amount-index.bin": 2360178840,
-      "unlock-exceptions.bin": 1100
-    }
-  },
   "checks": {
     "catch_up_from_floor": "PASS through 2999334 with full transaction validation enabled",
     "clean_restart": "PASS; floor state reloaded and synchronized state retained",
     "fresh_wallet_sync": "PASS at 100 percent",
     "mining_template": "PASS; height 2999335, difficulty 169257235, 426-byte template",
+    "package_component_tests": "PASS; importer, database record, atomic activation and verified chunk tests",
     "preparation_python_suite": "PASS; 53 tests",
-    "package_component_tests": "PASS; importer, database record, atomic activation and verified chunk tests"
+    "rewind_and_rejoin": "PASS; rewound clone from 2999338 to 2999299, switched at 2999300 on greater cumulative work, then synchronized to 2999338"
   },
-  "daemon_binary_sha256": "cb7e8f1a459028a2d4e5637273bab74a4459d096e43b03867537154dd6d9740b",
+  "daemon_binary_sha256": "7144d53cdfd3491997fe9d85b2e079b78bccd49c2d2ac337f9e76a946adad122",
+  "floor_height": 2700000,
+  "observed": {
+    "floor_files": {
+      "amount-index.bin": 2360178840,
+      "public-keys.bin": 21706730900,
+      "spent-key-images.bin": 19864016660,
+      "unlock-exceptions.bin": 1100
+    },
+    "floor_state_bytes": 43930931596,
+    "node_bytes": 46000806016,
+    "post_floor_rocksdb_bytes": 2069870222,
+    "synced_getinfo_height": 2999335,
+    "top_block_hash": "6092337fb98fa494625ff01cd9dad23d822dc2ef6b5fd49d4bf3036517788395",
+    "top_block_index_used_for_three_node_comparison": 2999333,
+    "top_hash_matches": [
+      "compact floor node",
+      "signaling node",
+      "dego.bot.tips"
+    ]
+  },
+  "package_logical_root": "84cce5cbedb29fce54a37a18402da45a0d396b8b1a198ce9dffe4f910bea5c17",
   "remaining": [
     "submit or mine a real candidate on an isolated parity setup",
-    "exercise controlled reorg and competing-fork parity",
+    "exercise a genuinely competing-fork parity case",
     "finalize developer-facing integration and acceptance receipts"
-  ]
+  ],
+  "scope": "private Kobe validation; daemon implementation remains local and unpushed"
 }

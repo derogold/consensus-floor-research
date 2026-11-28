@@ -557,3 +557,14 @@ Real candidate submission/mining, controlled reorg and competing-fork parity
 remain open. The daemon source is intentionally local on Kobe for later integration
 into `development`, never `master`. Public receipt:
 `docs/compact-node-validation-2026-11-28.json`.
+
+### Rewind and canonical rejoin validation
+A consistent compact-node clone was rewound from top index 2,999,338 to
+2,999,299 and reconnected to the archive relay. The first returned canonical
+block triggered a chain switch at 2,999,300 on greater cumulative work, then the
+clone validated the remaining blocks and synchronized to 2,999,338. An initial
+implementation queried the absent main-chain block at the fork height and threw
+`unordered_map::at`; the fork-choice path now uses the null hash only while the
+rewound main branch ends before that height. The rebuilt daemon passed the full
+rewind/rejoin test and the primary compact node was restored synchronized. A
+genuinely competing fork remains separate acceptance work.

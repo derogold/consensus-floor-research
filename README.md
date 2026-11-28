@@ -36,8 +36,8 @@ footprint after catch-up was 46.0 GB, including 43.9 GB immutable floor state an
 2.1 GB post-floor RocksDB. See the
 [compact node validation receipt](docs/compact-node-validation-2026-11-28.json).
 
-This is not final release acceptance. Real candidate submission/mining and
-controlled reorg/fork parity remain. Daemon changes stay local on Kobe for later
+This is not final release acceptance. Real candidate submission/mining and a genuinely competing-fork parity case
+remain. Canonical rewind/rejoin validation has passed. Daemon changes stay local on Kobe for later
 integration into `development`, never `master`.
 
 ## Public tools and performance
