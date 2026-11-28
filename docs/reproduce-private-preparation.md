@@ -79,3 +79,21 @@ candidate, not RPC block-size fields. Freeze document checksums must still match
 Chunk staging and streaming-root helpers have bounded tests, but final chunk
 compression, manifest, logical root and complete package verifier remain pending.
 No final root may be approved from a mere process exit or checksum alone.
+
+## Current lower-space comparison entry point
+
+Instead of materializing a second sorted reconstruction copy, use the tested
+merge-to-reference comparator after v3 reconstruction and canonical verification
+finish:
+
+```
+bash tools/snapshot/run_full_output_comparison.sh EVIDENCE_DIRECTORY NEW_RUN_DIRECTORY NEW_RECEIPT.json
+```
+
+This wrapper requires successful job exit receipts, equal source sizes, canonical
+structure proof, recorded source hashes and scratch space plus 16 GiB reserve.
+It retains the intermediate `.comparison` result separately. The final receipt
+is created only after exact equality and matching the previously verified
+canonical hash/counts. Do not accept the intermediate receipt alone. The wrapper
+syntax and rejection of an unfinished input have been tested; the full dataset
+run remains pending. It does not schedule itself or poll for completion.
