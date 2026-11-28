@@ -1,0 +1,81 @@
+# Reproduce the private preparation
+
+Status: commands for the current tools; the full-data comparison is still running.
+Do not interpret this runbook as a successful final package receipt. Work on an
+approved development host, not the runtime host. Use the preserved read-only
+checkpoint and private storage; never run against a mutable live database.
+
+## Source and build
+
+Tools live in the core development checkout under `tools/snapshot/`. Record its
+exact commit and clean/dirty state. Preserve the matching RocksDB headers/library
+revision: system RocksDB was previously unable to read this archive format.
+
+```
+bash tools/snapshot/build_preparation_tools.sh ROCKSDB_SOURCE LIBROCKSDB_A NEW_BIN_DIR
+bash tools/snapshot/run_preparation_tests.sh
+python3 tools/snapshot/test_cutoff_index.py NEW_BIN_DIR/build_cutoff_index
+```
+
+The build script refuses an existing destination and saves source, dependency
+library and binary hashes. Optional native hash absorption requires nettle
+headers/library; the baseline uses `libnettle.so.8` through Python ctypes.
+
+## Source transaction-height lookup
+
+The existing evidence directory contains the separately retained extractor
+`export-tx-heights.cpp` and its 36-byte-row output
+`tx-heights-h2700000-v2.bin`. This extractor hardcodes the preserved checkpoint
+relative path; review that path before reproducing it. Retain its own source
+hash, command, exit and counts. Do not silently replace this source with a
+later live database or claim an independently sourced chain.
+
+```
+NEW_BIN_DIR/build_cutoff_index TX_HEIGHT_ROWS NEW_SORTED_HASH_INDEX
+NEW_BIN_DIR/export_floor_outputs CHECKPOINT_DB NEW_SORTED_HASH_INDEX NEW_UNSORTED_OUTPUTS 0
+```
+
+Use shell `set -euo pipefail`, unique destinations, private umask and tmux.
+Require successful exit and `PASS scope=full`, then calculate SHA-256. A row
+limit other than zero is only a bounded test. Outputs include spent decoys.
+
+## Canonical export and independent reconstruction
+
+```
+python3 tools/snapshot/sort_output_records.py VERIFIED_UNSORTED NEW_SORTED NEW_RUN_DIRECTORY
+python3 tools/snapshot/verify_output_stream.py NEW_SORTED > NEW_STRUCTURE_RECEIPT
+set -o pipefail
+NEW_BIN_DIR/stream_raw_blocks CHECKPOINT_DB 0 2700000 |
+  python3 tools/snapshot/reconstruct_raw_outputs.py 2700000 NEW_RAW_RECONSTRUCTION
+```
+
+Capture stderr and pipeline exit separately. Reconstruction starts at genesis
+because per-amount global indexes depend on all earlier outputs. Existing
+historical inclusion rules apply: discrepancies before activation are logged;
+after height 1,800,000 identity/order/uniqueness are enforced. No validation rule
+is changed by decoding. This is not signature/PoW replay.
+
+After reconstruction succeeds, sort it separately with the same numeric order,
+verify structure and use `cmp` on the complete canonical files. Save both byte
+counts/hashes and cmp exit. Any mismatch requires investigation, not a patch to
+force equality. The two full files have NOT yet been compared successfully.
+
+## Space and recovery
+
+Each output copy is approximately 63.8 GB. A sort needs its source, temporary
+runs and destination simultaneously. Recheck free space before starting each
+stage, reserving room for other active jobs. No automated temporary deletion is
+provided. Preserve the checkpoint, original inputs and proof receipts.
+
+Every stage uses a new destination. Partial outputs after failure are not
+accepted, renamed to complete, appended to or overwritten. Restart a corrected
+stage with new names and a recorded source revision. Do not edit parser modules
+under an active reconstruction.
+
+## Final assembly gates
+
+Use the previously compared spent-key stream and verified consensus-window
+candidate, not RPC block-size fields. Freeze document checksums must still match.
+Chunk staging and streaming-root helpers have bounded tests, but final chunk
+compression, manifest, logical root and complete package verifier remain pending.
+No final root may be approved from a mere process exit or checksum alone.
