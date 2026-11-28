@@ -140,3 +140,18 @@ Evidence retained privately: `inclusion-mismatch.json`,
 output is not verified. The cutoff-export sort continues independently.
 Next investigate the transaction cache/output references and preserved source
 lineage to distinguish stored-body divergence from a historical exception.
+
+### Block 101,985 lineage and state cross-check
+The same raw envelope is present byte-for-byte in the preserved older bootstrap
+extraction, repaired bootstrap DB, and refreshed cutoff DB. Envelope SHA-256:
+`6516f42377a601b2c1826a0f7102f6dc1578611561b8e1de7917b48d5e282b6c`.
+Thus the discrepancy predates this cutoff exporter; these are related copies,
+not independent histories. Receipt: `inclusion-mismatch-lineage.json`.
+The transaction cache contains the stored-body ID at height 101,985/index 1;
+the block-listed ID is absent from that cache. All 15 outputs decoded from the
+stored body exactly match archived output values using its cached global
+indexes. Receipt: `inclusion-mismatch-output-comparison.log`.
+This establishes internal state agreement but does NOT resolve why the block
+commits a different transaction ID or prove equivalent transaction validity.
+No exception has been installed and reconstruction remains stopped pending a
+justified resolution. Sorting remains safe to continue as preparation only.
