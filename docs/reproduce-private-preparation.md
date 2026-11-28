@@ -77,8 +77,9 @@ under an active reconstruction.
 
 Use the previously compared spent-key stream and verified consensus-window
 candidate, not RPC block-size fields. Freeze document checksums must still match.
-Chunk staging and streaming-root helpers have bounded tests, but final chunk
-compression, manifest, logical root and complete package verifier remain pending.
+Chunk staging, direct compressed assembly, streaming-root and complete-package
+verification helpers have bounded tests. Actual full-data compression, manifest,
+logical root and final complete-package verification remain pending.
 No final root may be approved from a mere process exit or checksum alone.
 
 ## Current lower-space comparison entry point
@@ -98,3 +99,24 @@ is created only after exact equality and matching the previously verified
 canonical hash/counts. Do not accept the intermediate receipt alone. The wrapper
 syntax and rejection of an unfinished input have been tested; the full dataset
 run remains pending. It does not schedule itself or poll for completion.
+
+## Bounded assembly and verification helpers
+
+`compress_fixed_stream.compress(source, new_directory, section, expected_count,
+expected_sha256)` writes fixed-record zstd chunks directly, avoiding a full
+uncompressed staging copy. Section is `outputs` or `key-images`; input must
+already be an immutable uncompressed verified stream. It checks framing and
+source identity, not chain provenance or ordering. Do not start this concurrently
+with reconstruction/comparison merely because a helper exists. Recheck space.
+
+`verify_private_package.verify_package(directory, manifest_name, identity,
+expected_root, expected_consensus_hash)` checks a completed immutable package.
+Supply trusted expected network, genesis hash, anchor height/hash, logical root
+and consensus-byte hash from separate evidence, never by trusting values read
+from the supplied manifest. It verifies bytes, structure and identity; raw-chain
+equality receipts and development/importer acceptance remain separate.
+
+The current unified preparation runner covers 50 tests. Provenance receipt
+`preparation-tool-provenance-v2.json` records exact core/research revisions,
+59 tool hashes, Python/zstd versions and the v13 test-log hash. It is a dated
+tool checkpoint, not the final handoff source bundle.
