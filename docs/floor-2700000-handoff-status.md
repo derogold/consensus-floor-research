@@ -485,3 +485,12 @@ record ordering, consensus decoding or the logical root. Synthetic positive
 and negative cases pass. The integrated runner passes 44 tests with
 ResourceWarning errors enabled: `preparation-runner-v9.log/.exit` (0).
 Whole-package acceptance is still pending; no dataset root approved.
+
+### Consensus record framing verification
+Added strict bounded DGCW0001 decoder with exact anchor-height binding and
+canonical re-encoding. Tests reject every truncation point, wrong magic/anchor,
+oversized window counts and trailing bytes. The existing 1,826-byte candidate
+decodes to 61 timestamps, 61 cumulative-work values and 100 reward sizes.
+This proves framing only; prior window chain proofs remain separately required.
+Unified runner passes 45 tests: `preparation-runner-v10.log/.exit` (0).
+No active raw-reconstruction module or frozen document changed.
