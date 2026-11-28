@@ -529,3 +529,10 @@ synthetic development fixtures, not real chain data or an approved floor root.
 The valid fixture passed; the invalid fixture failed `output order/index`.
 These small transport-level fixtures can accompany final developer handoff;
 never use their test identities/roots as production trust inputs.
+
+### CLI regression integrated
+The package-verifier command now participates in the unified regression suite.
+It emits valid success JSON for the synthetic package and rejects malformed,
+missing-field and oversized trust-input files with nonzero exit and no success
+stdout. All 51 tests passed: `preparation-runner-v14.log/.exit` (0). Earlier
+provenance receipts remain tied to their named revisions, not relabeled.
