@@ -102,3 +102,22 @@ expected byte size and requires room for both sort copies plus 70 GiB reserved
 for ongoing reconstruction. It preserves intermediate runs, records tool hashes,
 and runs the independent structural verifier after sorting. Shell syntax check
 passed. It has not been started while the export checksum remains in progress.
+
+### Cutoff export receipt and canonical sort started
+The full exporter wrapper completed with exit 0. Unsorted section SHA-256:
+`7265475ee7aa1a9bf5a79db0a44fed53fb5148368e41905ee8ea11f1881df88f`.
+This checksum identifies the completed selection artifact, not a canonical
+logical root or independently verified package.
+
+The disk-gated sort was started in tmux `francis:floor-output-sort`. It creates
+one-million-record runs, then merges numerically by amount/global index and
+runs the separate structural verifier. Logs/receipts: `floor-output-sort.log`,
+`floor-output-sort-time.log`, `floor-output-sort.exit`,
+`floor-output-sorted-structure.json`. Both sorting and raw reconstruction remain
+active; neither is reported complete merely because a partial file exists.
+
+Packaging note: the current C++ reference logicalStateRoot constructs all
+logical bytes in memory. At this dataset size that implementation is unsuitable
+for production export; a streaming SHA-256 equivalent must be proven against
+the existing cryptotest golden vector before calculating the final package root.
+This is preparation-tool work, not a change to the frozen byte format.
