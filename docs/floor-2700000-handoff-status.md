@@ -334,3 +334,17 @@ consensus rules, running node or notification settings changed.
 The canonical merge completed all 678,335,340 records (63,763,521,960 bytes).
 The wrapper is now checking full-stream structure and computing its checksum;
 no final sort-wrapper completion receipt has been observed yet.
+
+### Disk-safe complete comparison path
+Added `compare_reconstruction_sorted.py`: create sorted reconstruction runs,
+then compare each merged record directly against the canonical export. It avoids
+writing another approximately 63.8 GB sorted copy and retains all source/runs.
+This still performs complete byte equality, not sampling or aggregate-only hash
+comparison. It rejects count mismatch, duplicates, malformed framing and differing
+records, and produces the matched canonical SHA-256 on success.
+
+Two unit tests passed. The real 73,492-record genesis sample compared successfully
+with canonical hash `d1e58aed5d1cf6f8914cd6bfcd05f598906c27cfc0ec6b9e13f13505e15797a5`;
+receipt `direct-compare-first1001.json`. Full comparison has NOT started: wait for
+both completed reconstruction and canonical structural verification receipts.
+Recheck disk space before creating runs. No cleanup or deletion was performed.
