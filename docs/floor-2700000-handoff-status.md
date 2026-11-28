@@ -121,3 +121,22 @@ logical bytes in memory. At this dataset size that implementation is unsuitable
 for production export; a streaming SHA-256 equivalent must be proven against
 the existing cryptotest golden vector before calculating the final package root.
 This is preparation-tool work, not a change to the frozen byte format.
+
+### Reconstruction stop isolated: block 101,985
+Full raw reconstruction stopped on transaction inclusion at height 101,985.
+The envelope has four transactions and the block lists four hashes; three match
+in order, but the first stored transaction hashes to
+`10094bb3fed6c4db36856958dea684ec7779f6f74f51732b880b055053aa8c15`
+while the block lists
+`ecf9dbd36f2c80b3f1fbe2d46b692044414b66442018d4fffd088382457eb5fd`.
+This is not merely reordered transactions. The core C Keccak implementation
+independently produced the same stored-transaction hash as the nettle helper.
+The stored transaction parses as v1 with 15 outputs; cause remains unresolved.
+Do not skip this discrepancy or substitute the block-listed ID without proof.
+
+Evidence retained privately: `inclusion-mismatch.json`,
+`inclusion-mismatch-envelope.bin`, `inclusion-mismatch-tx.bin`,
+`inclusion-mismatch-core-hash.txt`. Full reconstruction exit is 1; its partial
+output is not verified. The cutoff-export sort continues independently.
+Next investigate the transaction cache/output references and preserved source
+lineage to distinguish stored-body divergence from a historical exception.
