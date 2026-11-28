@@ -289,3 +289,13 @@ for future controlled runs; it does not alter baseline modules on disk.
 Preparation suite now includes chunking tests: 2 key tests plus 27 suite tests
 passed (`preparation-suite-v2.log`, exit 0). Actual private output equality and
 final package approval remain unfinished.
+
+### Manifest encoder ready; actual manifest still withheld
+Added a bounded DGSNAPM1 encoder. Its complete encoded manifest matches the
+existing core cryptotest golden bytes exactly. Tests reject unsupported versions,
+duplicate/reordered chunk descriptors and unsafe paths. Builder also checks
+format limits and refuses duplicate destination paths. Receipt:
+`manifest-encoder-tests.log` (two tests passed).
+No real package manifest or approved root was emitted: actual complete output
+comparison, chunk receipts and final review remain required. Encoding tools do
+not themselves grant data acceptance. Active merge/reconstruction are unchanged.
