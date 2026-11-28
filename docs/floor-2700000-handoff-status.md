@@ -299,3 +299,17 @@ format limits and refuses duplicate destination paths. Receipt:
 No real package manifest or approved root was emitted: actual complete output
 comparison, chunk receipts and final review remain required. Encoding tools do
 not themselves grant data acceptance. Active merge/reconstruction are unchanged.
+
+### Private reproducible source handoff artifact
+Saved `preparation-source-d5067acbd2fd.tar` containing versioned preparation
+tools, snapshot codec source and core golden-vector test source. Size 174,080
+bytes; SHA-256 `1a1625d8a96a1531dda3b08d8ac70a4e8e8a781fa46e78a618eacb5b5daeca7c`.
+A second git-archive generation produced the identical hash. The adjacent JSON
+receipt records exact commit and dependencies; this is not a standalone full
+core build or completed data package. It remains private on Kobe.
+
+Preparation suite v3 passed: two key tests plus 29 suite tests. Exporter success
+return is now explicit, removing the fixture-include compiler warning; exporter
+and synthetic DB fixture both passed -Wall/-Wextra/-Werror syntax checking.
+The completed export and active jobs retain their original source/binary
+receipts, not this newer revision. No running reconstruction parser changed.
