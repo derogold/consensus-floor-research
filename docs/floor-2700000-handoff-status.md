@@ -363,3 +363,13 @@ Receipts: `comparison-wrapper-fixture.log/.exit` (0),
 SCOPE.txt explicitly saying bounded fixture only. Their synthetic completion
 markers are not the real full-data job markers. This closes the wrapper’s
 positive and final-identity negative tests; full-data comparison is still pending.
+
+### Spent-key representative fixture
+Saved the first 16 canonical records from the already-compared compressed
+spent-key section as `spent-key-first16.fixture.bin` with its scoped JSON receipt.
+Checked exact DGKI0001 round-trip, increasing key order and spend heights at or
+below H. SHA-256: `976506b81fb06cba7ca97dd128dce79cdf97d0ff8c5527d0cd3513b4f0efddb2`.
+The bounded decompressor was intentionally stopped after the prefix; this was not
+a new whole-file zstd integrity test or another full spent-key audit.
+Two codec tests pass against the core golden vector and malformed/boundary cases.
+The previous full-stream spent-key evidence remains authoritative and unchanged.
