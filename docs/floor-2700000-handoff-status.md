@@ -509,3 +509,12 @@ root or consensus hash, corrupt chunks, self-consistent duplicate output records
 when the caller supplies that claim as expected. All 48 preparation tests pass:
 `preparation-runner-v11.log/.exit` (0). Real dataset verification has not run;
 independent raw equality and trusted final root approval remain separate gates.
+
+### Expanded complete-package synthetic coverage
+Valid output index progression across chunk boundaries is accepted; duplicate
+indexes across the same boundary are rejected. Self-consistent package fixtures
+also reject duplicate/reordered spent keys and spend heights above the floor;
+a spend exactly at the floor is accepted. All 50 preparation tests pass:
+`preparation-runner-v13.log/.exit` (0). Existing core codec golden output has
+global index 7, so it is not a valid complete-section fixture; golden codec/root
+checks remain separate from these synthetic complete-package checks.
