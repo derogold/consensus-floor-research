@@ -120,3 +120,21 @@ The current unified preparation runner covers 50 tests. Provenance receipt
 `preparation-tool-provenance-v2.json` records exact core/research revisions,
 59 tool hashes, Python/zstd versions and the v13 test-log hash. It is a dated
 tool checkpoint, not the final handoff source bundle.
+
+### Package verifier command
+
+```
+python3 tools/snapshot/verify_private_package.py IMMUTABLE_PACKAGE manifest.bin TRUSTED_INPUTS.json
+```
+
+The separately reviewed JSON must contain `identity` (at least `network`,
+`genesis_hash`, `anchor_height`, `anchor_hash`), `expected_root`, and
+`expected_consensus_hash`. Never generate production trust inputs by copying the
+untrusted manifest. Success emits JSON to stdout; a failed check exits nonzero.
+The CLI reads at most 64 KiB of trust input and 1 MiB of manifest data.
+
+For development only, `package-acceptance-fixtures-v1/valid` contains a synthetic
+package and `expected-test-inputs.json`. Its sibling `duplicate-output` must
+fail. Their test roots are not production trust anchors. CLI receipts:
+`package-verifier-cli-fixture-v1.json` and
+`package-verifier-cli-negative-v1.stdout/.stderr` (empty stdout on rejection).
