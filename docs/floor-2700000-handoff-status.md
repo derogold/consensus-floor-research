@@ -155,3 +155,25 @@ This establishes internal state agreement but does NOT resolve why the block
 commits a different transaction ID or prove equivalent transaction validity.
 No exception has been installed and reconstruction remains stopped pending a
 justified resolution. Sorting remains safe to continue as preparation only.
+
+### Historical inclusion rule explains the reconstruction stop
+Source review found the existing rule: `Core.cpp` gates transaction-list
+uniqueness, membership and exact order behind `BLOCK_BLOB_SHUFFLE_CHECK_HEIGHT`;
+current `CryptoNoteConfig.h` sets it to 1,800,000. The original 2019 introduction
+also gated it (then 1,600,000), well after block 101,985. Below that gate, core
+validates and applies the supplied raw transactions; it does not enforce equality
+with the block-listed transaction IDs. Therefore demanding that equality at
+101,985 was a reconstruction-tool error, not evidence of a newly damaged archive.
+The existing archive state/output checks remain consistent with raw transaction
+application. This does not claim a fresh validation of all old signatures.
+
+Core tool commit `3f0cf82e` follows the current historical gate, retains raw
+transaction order, logs every pre-activation list discrepancy, and still rejects
+count mismatches everywhere and inclusion/order/duplicates at or after activation.
+Boundary tests at 1,799,999/1,800,000 and framing tests passed. No daemon consensus
+code, data or activation constants changed.
+
+Full reconstruction restarted from genesis into new `raw-full-v2-*` artifacts in
+tmux `francis:raw-full-rebuild-v2`. The failed first run remains preserved. Sorting
+continues separately. This resolves this specific tool stop; full reconstruction
+and equality proof are still pending.
