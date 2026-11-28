@@ -2,13 +2,11 @@
 
 State is immediately after block 2,700,000; the first block to validate is 2,700,001. DeroGold’s archive is the source of truth. A later checkpoint of the same database is a useful cross-check, not an independent chain history. For the final extraction check, derive the same logical records by a separate path from archived blocks. No outside archive is required. No public floor release or activation is authorized.
 
-## Latest summary (supersedes earlier milestone wording below)
-- Full cutoff selection, canonical merge and complete structural verification passed.
-- Full independent reconstruction is running under the existing historical rules;
-  complete equality is pending. Bounded 0–10,000 comparison passed.
-- Reward-size and retarget windows verified; candidate consensus record assembled.
-- Preparation test suite, rejection fixtures and implementation skeletons saved.
-- Final package/root, full output comparison and final handoff remain unfinished.
+## Latest summary
+- Corrected output export passed full independent comparison; the original export remains different at the eight documented miner transaction hashes.
+- Deterministic private package assembly and full byte/structure/root verification passed: 1,301 chunks, 678,335,340 outputs, 620,750,520 key images and one consensus record.
+- Public hashes and verification receipt: `package-v1-verification.json`. No blockchain data published.
+- Fresh database importer, H+1 execution and mining/wallet/reorg acceptance remain NOT RUN. Package verification is not node acceptance. Core implementation remains local for eventual development-branch integration.
 
 Earlier sections retain the evidence trail, including corrected assumptions.
 Use the later dated findings and this summary for current status.
