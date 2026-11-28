@@ -534,3 +534,26 @@ It emits valid success JSON for the synthetic package and rejects malformed,
 missing-field and oversized trust-input files with nonzero exit and no success
 stdout. All 51 tests passed: `preparation-runner-v14.log/.exit` (0). Earlier
 provenance receipts remain tied to their named revisions, not relabeled.
+
+### Compact floor node live validation
+The local-only daemon implementation now uses flat immutable verification state
+instead of expanding historical outputs and key images into legacy RocksDB rows.
+It synchronized from block 2,700,000 through live height 2,999,334 with normal
+transaction/ring-signature checks enabled, then restarted cleanly and resumed.
+At block index 2,999,333 its hash matched both signaling and dego.bot.tips:
+`6092337fb98fa494625ff01cd9dad23d822dc2ef6b5fd49d4bf3036517788395`.
+
+Observed node footprint after catch-up was 46,000,806,016 bytes: 43,930,931,596
+bytes of immutable floor state and 2,069,870,222 bytes of post-floor RocksDB.
+A newly created wallet synchronized to 100%, and mining RPC produced a valid
+426-byte template for height 2,999,335. The mining gate remains fail-closed unless
+the complete compact floor state has loaded. The preparation suite passed all 53
+tests; importer, database-record, atomic-activation and bounded-chunk native tests
+also passed. A live DB cache fixture cannot run while the daemon owns the RocksDB
+lock and was therefore not rerun during this soak.
+
+This is strong feasibility and interoperability evidence, not final acceptance.
+Real candidate submission/mining, controlled reorg and competing-fork parity
+remain open. The daemon source is intentionally local on Kobe for later integration
+into `development`, never `master`. Public receipt:
+`docs/compact-node-validation-2026-11-28.json`.
