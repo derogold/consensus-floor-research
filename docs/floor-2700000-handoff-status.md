@@ -474,3 +474,14 @@ round-trip verification, framing/hash errors, bounds and overwrite rejection.
 Unified runner now passes 43 tests: `preparation-runner-v8.log/.exit` (0).
 No actual full section was compressed. Compressed output still consumes disk;
 recheck capacity before final assembly. Active reconstruction files unchanged.
+
+### Manifest descriptor acceptance preflight
+Added `check_manifest_layout.py`: requires caller-supplied network/genesis/anchor
+identity, contiguous per-section descriptor indexes, positive sizes, complete
+fixed records and counts matching manifest output/key-image totals. The private
+policy requires one consensus record in one chunk. This helper must follow
+strict manifest parsing; it does not itself verify paths, compressed contents,
+record ordering, consensus decoding or the logical root. Synthetic positive
+and negative cases pass. The integrated runner passes 44 tests with
+ResourceWarning errors enabled: `preparation-runner-v9.log/.exit` (0).
+Whole-package acceptance is still pending; no dataset root approved.
