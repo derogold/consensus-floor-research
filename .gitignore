@@ -1,0 +1,11 @@
+build/
+__pycache__/
+*.pyc
+*.partial
+*.bin
+*.zst
+*.sha256
+*.log
+*.exit
+*.so
+DB/

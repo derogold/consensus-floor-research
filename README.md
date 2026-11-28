@@ -38,3 +38,7 @@ A pre-activation transaction-list difference was traced to the existing
 historical validation rules, and the reconstruction tool was corrected. No
 archive data or daemon consensus rule was changed. Detailed evidence, corrections
 and remaining work are in the progress document above.
+
+## Public tools and performance
+
+Source tools are in tools/snapshot. See [native build, reproduction and measured results](docs/native-performance.md). No blockchain datasets or floor release are published here. Historical private-handoff wording describes the data workflow, not repository visibility.
