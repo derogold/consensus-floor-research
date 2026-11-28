@@ -89,3 +89,16 @@ for runs and sorted output; raw reconstruction adds roughly another 63.8 GB.
 Do not start a second full sort without rechecking free space and deciding how
 to retire verified temporary runs. Neither the source archive nor evidence
 receipts are cleanup candidates.
+
+### Comparison failure-path checks and sort gate
+The exact archive comparator passed a valid reconstructed record and rejected
+both a deliberately changed public key and a truncated record. Receipt:
+`comparator-negative-tests.json`. This confirms it detects those injected
+faults; it is not a substitute for the complete comparison.
+
+Prepared `run-floor-output-sort.sh` in the private evidence directory. It
+refuses to run without successful exporter exit/checksum receipts, checks the
+expected byte size and requires room for both sort copies plus 70 GiB reserved
+for ongoing reconstruction. It preserves intermediate runs, records tool hashes,
+and runs the independent structural verifier after sorting. Shell syntax check
+passed. It has not been started while the export checksum remains in progress.
