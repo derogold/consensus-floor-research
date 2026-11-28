@@ -404,3 +404,14 @@ running: binary and all baseline/optional parser sources remain exactly the
 recorded versions. This validates reproducibility provenance, not full dataset
 equality. The existing source bundle remains its specifically named older
 revision; refresh the bundle at final handoff rather than relabeling it.
+
+### Accelerated reconstruction caught up to preserved baseline
+Compared every complete record retained from the intentionally stopped v2 run
+against the corresponding v3 prefix: 10,015,130 records / 941,422,220 bytes,
+all byte-identical. No incomplete trailing bytes were present in the preserved
+baseline. Prefix SHA-256:
+`31410dec8a67668f4536f2c4a298acea7c001a0fe85f74ba39e28cc118b20ae3`.
+Receipt: `baseline-vs-fast-complete-prefix.json`. This extends backend-equivalence
+proof beyond the small trial, including encountered historical inclusion cases.
+It is still not the independent raw-versus-output-index full-section comparison.
+V3 continues beyond that prefix; no baseline or temporary files were deleted.
