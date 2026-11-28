@@ -262,3 +262,14 @@ bytes/hashes; bad size/magic and destination overwrite reject; reassembled core
 golden-vector sections retain the expected package-independent logical root.
 Receipt: `chunk-tests.log`. No full-data chunking has started; avoid duplicating
 large data while merge/reconstruction are still running and space is reserved.
+
+### Reconstruction performance experiment (not deployed)
+Both jobs are CPU-bound. Added an optional independent nettle-based C absorption
+helper for legacy Keccak; it does not link core hashing code. Twelve vectors
+matched the existing Python/nettle helper, including rate-boundary lengths and
+the archived 101,985 transaction. On 50 hashes of 65,536-byte input, C absorption
+was 37x faster (0.00685s vs 0.25381s). This measures hashing only, not full decode
+or reconstruction throughput. Receipt: `fast-raw-hash-benchmark-v2.json`.
+The running reconstruction is unchanged. Before adoption, require byte-identical
+end-to-end bounded reconstruction and a safe continuation/restart plan; no
+mid-run helper replacement or unrecorded source change is permitted.
