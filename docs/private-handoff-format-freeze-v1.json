@@ -1,0 +1,26 @@
+{
+  "schema": "derogold-private-format-freeze-v1",
+  "revision": 1,
+  "scope": "format and development contract only; dataset approval pending",
+  "documents": [
+    {
+      "path": "docs/consensus-snapshot-v1.md",
+      "bytes": 14664,
+      "sha256": "5395a77fe9a2ff435e06238f3399ec2bf3db802cf146592855e84c1bdd902979"
+    },
+    {
+      "path": "docs/consensus-floor-acceptance.md",
+      "bytes": 7051,
+      "sha256": "c9ff7112918bc8b2ff494820219f32380412695c1593f2b76f7489879a864c58"
+    },
+    {
+      "path": "docs/implementation-test-skeletons.md",
+      "bytes": 3139,
+      "sha256": "3ecca82f0b561fb4810eaef1925ea881f228c18695bf62af5653653a5e5dd0f7"
+    }
+  ],
+  "core_codec_reference_commit": "6f992ae71c26f37a2b76aec0c6f8aa4cc703c793",
+  "anchor_height": 2700000,
+  "first_validated_height": 2700001,
+  "approved_dataset_root": null
+}
