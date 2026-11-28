@@ -1,5 +1,13 @@
 # Mining from a verified consensus floor: development brief
 
+> Current scope: [handoff status](floor-2700000-handoff-status.md) supersedes
+> historical requirements below. The existing archive is authoritative; independent
+> record reconstruction from that archive is required, not an outside archive.
+> Private data delivery does not wait for an extended node/mining/wallet campaign.
+> Distribution, mirrors, activation and implementation tests below describe later
+> work, not authorization for a public floor release or a current delivery gate.
+> The separately published full bootstrap is not the logical floor package.
+
 Decision: keep the single existing mainnet floor H=2,700,000 from PR #6 (53bbea5f). Export state immediately after H; validate block 2,700,001 next. Keep the codec vectors. The checkpoint identifies the block, not the consensus state root.
 
 The original floor was chosen comfortably outside the spam traffic and before the influx of users via Pluton's tipbot and CEXSwap wallets. Long-time users were encouraged to send their full balance to themselves, creating later outputs that a wallet can discover without scanning the earliest blocks. This was optional: preserve archive-backed wallet restore from genesis for users who still need old outputs or complete transaction history. Never silently clamp a historical restore to the floor.
