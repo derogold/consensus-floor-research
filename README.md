@@ -1,18 +1,21 @@
 # DeroGold consensus floor — RESEARCH
 
-**Design and evidence, not a working node implementation. Private research.**
+**Design and evidence. Production code lives in `derogold-core`.**
 
 Goal: make a node starting immediately after block 2,700,000 suitable for safe mining and ordinary post-floor wallets, without changing transaction validity.
 
 ## Start here
-- [Current progress and handoff scope](docs/floor-2700000-handoff-status.md) — authoritative latest decisions.
+- [Ready compact database and production acceptance](docs/ready-compact-database-2026-11-29.md) — authoritative publication, restore and deployment status.
+- [Original floor handoff](docs/floor-2700000-handoff-status.md) — historical pre-release scope and evidence.
 - [Development brief](docs/consensus-floor-delivery.md)
 - [Snapshot format](docs/consensus-snapshot-v1.md)
 - [Implementation acceptance criteria](docs/consensus-floor-acceptance.md)
-- [Node test skeletons — not yet run](docs/implementation-test-skeletons.md)
+- [Original node test skeletons](docs/implementation-test-skeletons.md)
 - [Historical decisions and evidence](docs/consensus-floor-history-2026-11-27.md)
 
-Later decisions in the progress record supersede earlier research requirements. In particular: the existing archive is authoritative; no external archive is required. Data handoff does not wait for a full implementation test campaign.
+Later decisions in the ready-database record supersede earlier pre-release
+status and storage assumptions. The historical documents are retained because
+they explain the evidence and the decisions that led to the shipped path.
 
 ## Repository boundaries
 This repository owns the evolving design, evidence summaries and handoff plan. It does not contain production daemon code, a completed floor importer, wallet keys or blockchain database exports.
@@ -29,17 +32,22 @@ The corrected output stream has complete byte equality against independent raw
 reconstruction. Package and source hashes are published in
 [the package receipt](docs/package-v1-verification.json).
 
-A local-only compact daemon implementation synchronized from block 2,700,000 to
-the live network, matched signaling and dego.bot.tips at block 2,999,333, restarted
-cleanly, synchronized a fresh wallet and produced mining work. Its observed total
-footprint after catch-up was 46.0 GB, including 43.9 GB immutable floor state and
-2.1 GB post-floor RocksDB. See the
-[compact node validation receipt](docs/compact-node-validation-2026-11-28.json).
+The compact daemon passed isolated mining, canonical rewind/rejoin, a genuinely
+competing-fork switch, wallet receive/spend/restore and a full public restore.
+The ready database is now public, the compact node is serving production pool
+and BCDA traffic on signaling, and the original full node remains live as the
+rollback target. The automatic restore path is integrated into `derogold-core`
+`development` at `1b7af2a0bf910cacbce96006e644790418d49910`.
 
-Private Kobe acceptance now includes real isolated candidate mining, canonical rewind/rejoin and a genuinely competing-fork switch. Daemon changes stay local on Kobe for later integration into `development`, never `master`; production release/deployment remains separate.
+See the [compact node validation receipt](docs/compact-node-validation-2026-11-28.json),
+[compact wallet acceptance](docs/compact-wallet-acceptance-2026-11-29.md) and
+[final ready-database acceptance](docs/ready-compact-database-2026-11-29.md).
 
 ## Public tools and performance
 
-Source tools are in tools/snapshot. See [native build, reproduction and measured results](docs/native-performance.md). No blockchain datasets or floor release are published here. Historical private-handoff wording describes the data workflow, not repository visibility.
+Source tools are in `derogold-core/tools/snapshot`. See
+[native build, reproduction and measured results](docs/native-performance.md).
+Large datasets are published through the dedicated bootstrap releases and
+`bootstrap.derogold.online`, rather than committed to this repository.
 
 - [Compact wallet acceptance (2026-11-29)](docs/compact-wallet-acceptance-2026-11-29.md) — live receive/spend, random-output defect/fix, sweeps and restore evidence.

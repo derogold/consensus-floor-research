@@ -1,0 +1,80 @@
+{
+  "schema": "derogold-ready-db-production-acceptance-v1",
+  "status": "PASS",
+  "verified_at": "2026-11-29T23:11:01.459172Z",
+  "floor_height": 2700000,
+  "ready_database": {
+    "release": "ready-floor-db-h2999561-v1",
+    "archive": "derogold-floor-db-h2999561.tar.zst",
+    "archive_bytes": 43986181779,
+    "archive_sha256": "a98087f82d7e4a64f10db64d39fe300515312ed6a333ff9b0cbf4573b70a27c7",
+    "chunks": 41,
+    "github_assets": 42,
+    "github_asset_bytes_including_manifest": 43986190622,
+    "github_verification": "PASS",
+    "bootstrap_mirror_verification": "PASS"
+  },
+  "kobe_public_restore": {
+    "status": "PASS",
+    "elapsed_seconds": 1012.65,
+    "restored_bytes_before_start": 45986167255,
+    "layout": [
+      "DB",
+      "floor-state"
+    ],
+    "snapshot_top": 2999561,
+    "observed_height": 2999582,
+    "canonical_comparison_height": 2999581,
+    "canonical_hash": "010da866ef06aec832c7e847444977b9c1d7e577fa2532db6fe20fb53f607137",
+    "matching_reference_nodes": 4
+  },
+  "signaling": {
+    "compact": {
+      "container": "derogold-core-daemon",
+      "image": "derogold-floor-node:auto-ready-20261129",
+      "rpc_port": 7979,
+      "p2p_port": 42079,
+      "data_bytes": 45986518743,
+      "height": 2999608,
+      "synced": true,
+      "restarts": 0,
+      "oom_killed": false
+    },
+    "retained_full_backup": {
+      "container": "derogold-full-backup-20261130",
+      "rpc_port": 17979,
+      "database_bytes": 132338669358,
+      "height": 2999608,
+      "synced": true,
+      "restarts": 0,
+      "oom_killed": false
+    },
+    "canonical_comparison": {
+      "height": 2999607,
+      "hash": "4485214af1cfe3ce4851d21ad6df93e5d0e149592a6c21a242fe6e9a830b2ce2",
+      "match": true
+    },
+    "consumers": {
+      "pool_accepted_shares_after_readiness": 214,
+      "pool_daemon_transport_errors": 0,
+      "bcda_saved_height": 2999607,
+      "bcda_saved_hash": "4485214af1cfe3ce4851d21ad6df93e5d0e149592a6c21a242fe6e9a830b2ce2",
+      "bcda_errors": 0
+    },
+    "rollback": {
+      "original_container": "derogold-core-daemon-rollback-pre-floor-20261130",
+      "script": "/data1/derogold-floor-deployment-20261129/rollback-floor-cutover.sh",
+      "script_sha256": "b6f9bf1029583e855bad9808d010c68a269caa51766fb6e8adc9f3e887724b79"
+    }
+  },
+  "development": {
+    "repository": "derogold/derogold-core",
+    "branch": "development",
+    "commit": "1b7af2a0bf910cacbce96006e644790418d49910",
+    "release_build": "PASS",
+    "ctest": "2/2 PASS",
+    "preparation_tests": "53/53 PASS",
+    "restore_cache_tests": "PASS",
+    "non_replace_test": "PASS"
+  }
+}

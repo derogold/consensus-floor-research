@@ -1,8 +1,15 @@
 # Ready compact database publication and deployment acceptance
 
-Date: 2026-11-29  
+Date: 2026-11-29 to 2026-11-30
 Floor: 2,700,000  
-Status: Kobe acceptance passed; public release upload and signaling cutover tracked separately
+Status: public release, Kobe restore acceptance and signaling production cutover passed
+
+This is the authoritative deployment status for the floor-2,700,000 work. The
+older handoff and acceptance documents remain useful design history, but their
+pre-publication status lines are superseded here.
+
+Machine-readable summary:
+[`ready-compact-database-production-2026-11-30.json`](ready-compact-database-production-2026-11-30.json).
 
 ## Decision
 
@@ -59,10 +66,52 @@ Reproducibility route:
 - `https://bootstrap.derogold.online/floor-2700000-v1/` remains its fallback.
 - the source package is described below the ready database on the public page and is not recommended for routine deployment.
 
+Publication verification passed on both mirrors. GitHub contains all 42
+expected assets: 41 archive chunks plus `ready-db-manifest.json`, totalling
+43,986,190,622 bytes including the manifest. The bootstrap mirror serves all
+41 chunks and passed external range requests. The normal restore helper uses
+GitHub first and the bootstrap host as fallback.
+
 ## Storage budget
 
 The ready download is 43.99 GB decimal and the restored database was 45.99 GB. A 100 GB installation budget covers both. After successful startup and acceptance, deleting the downloaded chunks reclaims 43.99 GB. Existing databases must remain untouched until the replacement is proven.
 
-## Production gate
+## Production acceptance
 
-Signaling must run the compact daemon in parallel first. Its current full/pruned database and daemon remain intact and continue collecting blocks as the backup. Consumer cutover for the pool, BCDA and public APIs occurs only after the compact node is synchronized and canonical hashes match. Rollback is switching those consumers back to the retained full node; no full database is deleted or overwritten.
+Signaling completed the parallel-node cutover on 30 November 2026:
+
+- `derogold-core-daemon` runs the compact database on RPC 7979 and P2P 42079;
+- `derogold-full-backup-20261130` keeps the original 132,338,669,358-byte full
+  database live on loopback RPC 17979;
+- neither container restarted or recorded an OOM kill during acceptance;
+- both nodes advanced to height 2,999,608 and matched canonical block
+  2,999,607, hash
+  `4485214af1cfe3ce4851d21ad6df93e5d0e149592a6c21a242fe6e9a830b2ce2`;
+- the pool accepted 214 shares after final readiness with zero daemon transport
+  errors; and
+- BCDA stored block 2,999,607 with the same hash and zero errors.
+
+The old production container remains stopped as
+`derogold-core-daemon-rollback-pre-floor-20261130`. The full database was not
+overwritten. A tested rollback script switches production back to that retained
+node if required.
+
+## Development integration
+
+The automatic ready-database startup path is on `derogold-core` `development`
+at `1b7af2a0bf910cacbce96006e644790418d49910`.
+
+- Height 2,700,000 is the default for a fresh data directory.
+- `--sync-from-height=0` retains the traditional full-history path.
+- Existing non-empty data directories are refused by automatic restore and are
+  never replaced.
+- The packaged helper verifies every pinned chunk, uses GitHub first, falls
+  back to the bootstrap host, streams extraction and activates by rename.
+- Its cache now survives interruption safely so the active partial chunk can
+  resume. Symlinks, foreign ownership and non-directory cache paths are
+  rejected.
+
+Verification on the exact development head: full release build passed, CTest
+2/2 passed, 53 preparation tests passed, cache resume/path-safety tests passed,
+and an existing non-empty data directory was refused with its sentinel file
+unchanged.

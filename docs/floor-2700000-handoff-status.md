@@ -1,5 +1,11 @@
 # Mainnet floor 2,700,000 — private research handoff, 28 November 2026
 
+> **Historical checkpoint.** Publication, public restore and signaling
+> production acceptance are complete. See
+> [Ready compact database publication and deployment acceptance](ready-compact-database-2026-11-29.md)
+> for the current status. The pre-release constraints below are retained as the
+> original handoff record.
+
 State is immediately after block 2,700,000; the first block to validate is 2,700,001. DeroGold’s archive is the source of truth. A later checkpoint of the same database is a useful cross-check, not an independent chain history. For the final extraction check, derive the same logical records by a separate path from archived blocks. No outside archive is required. No public floor release or activation is authorized.
 
 ## Latest summary
