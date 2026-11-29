@@ -1,6 +1,6 @@
 # Compact wallet acceptance — 2026-11-29
 
-Status: **IN PROGRESS**. This receipt records public-chain transaction behavior and local verification evidence. It contains no wallet seed, private key, wallet file, or blockchain dataset.
+Status: **PASS**. This receipt records public-chain transaction behavior and local verification evidence. It contains no wallet seed, private key, wallet file, or blockchain dataset.
 
 ## Environment
 
@@ -35,11 +35,24 @@ Regression evidence:
 
 - 100,000.00 DEGO A→B: `c25395f22e2e8fe5005feae91eb472dfae8f938de3df3bdc36d6b599f501f503`, fee 100.00 DEGO, confirmed at height 2,999,448. The destination wallet showed both prior incoming transfers and 120,000.00 DEGO available.
 - Full spendable sweep A→B: `2b65e21ec68fcc007efff9afe74d35dfe1d0197930f35cb7ef6807600630031e`, 16,981,210.00 DEGO delivered in one transaction with 100.00 DEGO fee, confirmed at height 2,999,450. The wallet's `send_all` left 2.00 DEGO dust in A.
-- Reverse full sweep B→A: `249750c6993c4983df285de29fe0ef53466a7fa8e37bbd26dfb0d8a2a8289e59`, 17,101,110.00 DEGO submitted in one transaction with 100.00 DEGO fee. Confirmation is pending at this receipt revision.
+- Reverse full sweep B→A: `249750c6993c4983df285de29fe0ef53466a7fa8e37bbd26dfb0d8a2a8289e59`, 17,101,110.00 DEGO in one transaction with 100.00 DEGO fee, confirmed at height 2,999,452.
 
-## Remaining gates
+## Phrase restoration and integrated address
 
-- Confirm and unlock the B→A reverse sweep.
-- Restore wallet A from its saved mnemonic into a clean wallet file, scanning from height 2,700,000 through the compact node; verify address, balance, incoming transfer and all outgoing transfers.
-- Sweep the restored wallet to the operator-supplied integrated address; verify embedded payment-ID handling, confirmation, fee and final balances.
-- Deploy and verify the separate opt-out for the mining node's periodic whole-database compaction scheduler. That option defaults on and can be disabled by JSON `automatic-db-compaction: false` or CLI `--automatic-db-compaction=false`; it does not disable RocksDB's required normal background maintenance.
+A new wallet file was restored from wallet A's mnemonic with scan height 2,700,000. It reproduced the original address, synchronized to 100%, and reported 17,101,112.00 DEGO available: the 17,101,110.00 DEGO return plus the 2.00 DEGO dust retained by the earlier sweep. It recovered both incoming transactions and all three prior outgoing transactions with matching hashes, heights, amounts and fees.
+
+The restored wallet then accepted the operator-supplied integrated address without asking for a separate payment ID, proving embedded-payment-ID decoding. `send_all` selected 17,101,110.00 DEGO, paid 100.00 DEGO and delivered 17,101,010.00 DEGO as `bcd314a66e40a419f4ef203e073c04ec348e9396a075defcbdbc04d22b322117`, confirmed at height 2,999,454. Wallet A retained 2.00 DEGO dust.
+
+## Mining-node compaction control
+
+A separate production-safe opt-out was added to the signaling compatibility source for later `development` integration. The option defaults on and is exposed as JSON `automatic-db-compaction: false` and CLI `--automatic-db-compaction=false`. It prevents the daemon's expensive periodic whole-database scheduler thread from starting, while retaining manual `compact_db start` and RocksDB's required normal background maintenance.
+
+The signaling mining daemon was cut over to image `derogold-core-daemon:no-auto-compaction-20261129`, binary SHA-256 `7811c4f363cf8319dd33f47f9b2a9502241d84095d83b04f3247046a2a98af98`. Startup logged `Automatic periodic DB compaction is disabled by configuration`; RPC remained synchronized at height 2,999,455 with zero pool transactions, the container had zero restarts, and the pool continued accepting valid shares. The prior container, image, config and executable rollback script are retained under `/data1/derogold-core-build/deployments/no-auto-compaction-20261129/`.
+
+## Final verification
+
+- Direct floor-cache random-output regression: PASS.
+- Patched eight-denomination `/getrandom_outs` probe: PASS.
+- Live receive, 20k transfer, 100k transfer, full A→B sweep, full B→A sweep, phrase restore and integrated-address sweep: PASS.
+- Preparation suite after the changes: 54 tests PASS.
+- Core changes remain local and uncommitted for explicit `development` integration; no compact-floor code was deployed to production.
