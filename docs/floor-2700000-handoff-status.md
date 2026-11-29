@@ -568,3 +568,25 @@ implementation queried the absent main-chain block at the fork height and threw
 rewound main branch ends before that height. The rebuilt daemon passed the full
 rewind/rejoin test and the primary compact node was restored synchronized. A
 genuinely competing fork remains separate acceptance work.
+
+
+### Isolated candidate and genuinely competing fork validation
+The compact clone mined and accepted a real isolated block at height 2,999,300,
+`49f12f1032951f0a52067de9f62dcf85f6dd8cb426ce689c0d62150c67aaca5e`.
+After reconnecting to the private archive relay, the canonical block at the same
+height, `c99a90f94f095da89fec6aaf9ec6aaf383474f0dac1723254e6abe5f01775fe8`,
+was first retained as an alternative because both one-block branches had equal
+cumulative work. Receipt of the next canonical block made that branch heavier;
+the node switched to it, retained the isolated candidate as one alternative,
+and synchronized to height 2,999,380. The selected height-2,999,300 header and
+top block matched the primary compact node exactly.
+
+The test exposed a separate compact-gap handshake defect: P2P chain negotiation
+called `getBlockHashByIndex(0)` even though compact databases intentionally omit
+rows below the floor. The final local daemon now supplies the canonical Currency
+genesis hash for index zero. The final rebuilt binary is
+`f96c4bcdd92f5c7913c07e6cc78fc63ff3a1af8454b42bf85928706baf7a2494`.
+The 53-test Python preparation suite and all six native component/cache tests
+passed; both compact nodes restarted on that binary and reported synchronized.
+This closes the private Kobe acceptance scope. Source integration or production
+deployment remains separately gated and was not performed.

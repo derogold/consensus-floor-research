@@ -1,16 +1,25 @@
 {
+  "acceptance": "PASS for the private Kobe floor-2700000 scope; production integration/deployment remains deliberately out of scope",
   "checks": {
     "catch_up_from_floor": "PASS through 2999334 with full transaction validation enabled",
     "clean_restart": "PASS; floor state reloaded and synchronized state retained",
+    "compact_genesis_handshake": "PASS; compact floor node returns the Currency genesis hash for P2P chain negotiation despite the intentionally absent historical database gap",
+    "competing_fork_parity": "PASS; canonical block c99a90f94f095da89fec6aaf9ec6aaf383474f0dac1723254e6abe5f01775fe8 was retained as alternative at equal cumulative work, then its next block caused the expected switch and the clone synchronized to height 2999380",
+    "final_component_regression": "PASS; 53 Python preparation tests and atomic-directory, database-record, snapshot-importer, verified-chunk, floor-state and live floor-cache native tests",
     "fresh_wallet_sync": "PASS at 100 percent",
+    "isolated_candidate_mining": "PASS; mined block 2999300 hash 49f12f1032951f0a52067de9f62dcf85f6dd8cb426ce689c0d62150c67aaca5e and accepted it as the isolated main-chain tip",
     "mining_template": "PASS; height 2999335, difficulty 169257235, 426-byte template",
     "package_component_tests": "PASS; importer, database record, atomic activation and verified chunk tests",
     "preparation_python_suite": "PASS; 53 tests",
     "rewind_and_rejoin": "PASS; rewound clone from 2999338 to 2999299, switched at 2999300 on greater cumulative work, then synchronized to 2999338"
   },
-  "daemon_binary_sha256": "7144d53cdfd3491997fe9d85b2e079b78bccd49c2d2ac337f9e76a946adad122",
+  "daemon_binary_sha256": "f96c4bcdd92f5c7913c07e6cc78fc63ff3a1af8454b42bf85928706baf7a2494",
   "floor_height": 2700000,
   "observed": {
+    "competing_height": 2999300,
+    "final_synced_getinfo_height": 2999380,
+    "final_top_block_hash": "1c3d4e519194cc3286311d5a22b383e8c04c6aed7dd919cc033fd9b8770e1cdd",
+    "final_top_block_index": 2999379,
     "floor_files": {
       "amount-index.bin": 2360178840,
       "public-keys.bin": 21706730900,
@@ -18,8 +27,10 @@
       "unlock-exceptions.bin": 1100
     },
     "floor_state_bytes": 43930931596,
+    "isolated_candidate_hash": "49f12f1032951f0a52067de9f62dcf85f6dd8cb426ce689c0d62150c67aaca5e",
     "node_bytes": 46000806016,
     "post_floor_rocksdb_bytes": 2069870222,
+    "selected_canonical_hash": "c99a90f94f095da89fec6aaf9ec6aaf383474f0dac1723254e6abe5f01775fe8",
     "synced_getinfo_height": 2999335,
     "top_block_hash": "6092337fb98fa494625ff01cd9dad23d822dc2ef6b5fd49d4bf3036517788395",
     "top_block_index_used_for_three_node_comparison": 2999333,
@@ -30,10 +41,6 @@
     ]
   },
   "package_logical_root": "84cce5cbedb29fce54a37a18402da45a0d396b8b1a198ce9dffe4f910bea5c17",
-  "remaining": [
-    "submit or mine a real candidate on an isolated parity setup",
-    "exercise a genuinely competing-fork parity case",
-    "finalize developer-facing integration and acceptance receipts"
-  ],
+  "remaining": [],
   "scope": "private Kobe validation; daemon implementation remains local and unpushed"
 }
