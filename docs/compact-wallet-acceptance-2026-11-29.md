@@ -41,13 +41,13 @@ Regression evidence:
 
 A new wallet file was restored from wallet A's mnemonic with scan height 2,700,000. It reproduced the original address, synchronized to 100%, and reported 17,101,112.00 DEGO available: the 17,101,110.00 DEGO return plus the 2.00 DEGO dust retained by the earlier sweep. It recovered both incoming transactions and all three prior outgoing transactions with matching hashes, heights, amounts and fees.
 
-The restored wallet then accepted the operator-supplied integrated address without asking for a separate payment ID, proving embedded-payment-ID decoding. `send_all` selected 17,101,110.00 DEGO, paid 100.00 DEGO and delivered 17,101,010.00 DEGO as `bcd314a66e40a419f4ef203e073c04ec348e9396a075defcbdbc04d22b322117`, confirmed at height 2,999,454. Wallet A retained 2.00 DEGO dust.
+The restored wallet then accepted the operator-supplied integrated address without asking for a separate payment ID, proving embedded-payment-ID decoding; the restored history recorded payment ID `7d78a80bc260ec303d3a1ab7686d234896d49792fb8cf5970a56848433531faf`. `send_all` selected 17,101,110.00 DEGO, paid 100.00 DEGO and delivered 17,101,010.00 DEGO as `bcd314a66e40a419f4ef203e073c04ec348e9396a075defcbdbc04d22b322117`, confirmed at height 2,999,454. Wallet A retained 2.00 DEGO dust.
 
 ## Mining-node compaction control
 
 A separate production-safe opt-out was added to the signaling compatibility source for later `development` integration. The option defaults on and is exposed as JSON `automatic-db-compaction: false` and CLI `--automatic-db-compaction=false`. It prevents the daemon's expensive periodic whole-database scheduler thread from starting, while retaining manual `compact_db start` and RocksDB's required normal background maintenance.
 
-The signaling mining daemon was cut over to image `derogold-core-daemon:no-auto-compaction-20261129`, binary SHA-256 `7811c4f363cf8319dd33f47f9b2a9502241d84095d83b04f3247046a2a98af98`. Startup logged `Automatic periodic DB compaction is disabled by configuration`; RPC remained synchronized at height 2,999,455 with zero pool transactions, the container had zero restarts, and the pool continued accepting valid shares. The prior container, image, config and executable rollback script are retained under `/data1/derogold-core-build/deployments/no-auto-compaction-20261129/`.
+The signaling mining daemon was cut over to image `derogold-core-daemon:no-auto-compaction-20261129`, binary SHA-256 `7811c4f363cf8319dd33f47f9b2a9502241d84095d83b04f3247046a2a98af98`. Startup logged `Automatic periodic DB compaction is disabled by configuration`; RPC remained synchronized at height 2,999,455 with zero pool transactions, the container had zero restarts, and the pool continued accepting valid shares. A later stability check found height 2,999,457, zero pool transactions, two outgoing and two incoming peers, zero container restarts, and 29 accepted pool shares in 30 seconds. The prior container, image, config and executable rollback script are retained under `/data1/derogold-core-build/deployments/no-auto-compaction-20261129/`.
 
 ## Final verification
 
