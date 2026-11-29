@@ -8,7 +8,7 @@ Status: **PASS**. This receipt records public-chain transaction behavior and loc
 - Two fresh wallets were created solely for this test and synchronized through an imported compact node.
 - Initial compact-node binary was the final private-acceptance build recorded in `compact-node-validation-2026-11-28.json`.
 - The corrected candidate binary SHA-256 is `c38c8b0eda3a22570c28ec1320212ea848a7922419fdda12a6561b2d6b00cabd`.
-- Core implementation remains local and uncommitted on Kobe for later `development` integration. No production node received the compact-floor code.
+- The compact-floor implementation and compaction control were subsequently committed and pushed to `derogold/derogold-core` `development`; exact integration evidence is recorded below. No production node received the compact-floor code.
 
 ## Receive and spend evidence
 
@@ -55,4 +55,6 @@ The signaling mining daemon was cut over to image `derogold-core-daemon:no-auto-
 - Patched eight-denomination `/getrandom_outs` probe: PASS.
 - Live receive, 20k transfer, 100k transfer, full A→B sweep, full B→A sweep, phrase restore and integrated-address sweep: PASS.
 - Preparation suite after the changes: 54 tests PASS.
-- Core changes remain local and uncommitted for explicit `development` integration; no compact-floor code was deployed to production.
+- Integration checkout build: PASS. CTest `CryptoTest` and `ReleaseCompatibilityTest`: 2/2 PASS. Current preparation suite: 53/53 PASS.
+- `derogold/derogold-core` `development` was fast-forwarded from `08418c85cfef3426f2093dad8779c5b7cd9aa23d` to `0a05bbd1d46bfcaf2d82aa8fc272e4689c9678c5`; fetch-after-push verified the remote exact head.
+- Compact-floor activation commit: `a91370fc`; configurable automatic compaction commit: `0a05bbd1`. No compact-floor code was deployed to production by this integration step.
