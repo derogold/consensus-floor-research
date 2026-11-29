@@ -41,3 +41,5 @@ Private Kobe acceptance now includes real isolated candidate mining, canonical r
 ## Public tools and performance
 
 Source tools are in tools/snapshot. See [native build, reproduction and measured results](docs/native-performance.md). No blockchain datasets or floor release are published here. Historical private-handoff wording describes the data workflow, not repository visibility.
+
+- [Compact wallet acceptance (2026-11-29)](docs/compact-wallet-acceptance-2026-11-29.md) — live receive/spend, random-output defect/fix, sweeps and restore evidence.
