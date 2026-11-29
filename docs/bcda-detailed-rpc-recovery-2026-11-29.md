@@ -12,22 +12,24 @@ The live JSON already had legacy `enable-blockexplorer-detailed: true`, so this 
 
 ## Root cause and correction
 
-The legacy detailed-explorer key was collapsed to ordinary `explorer` mode. `/queryblocksdetailed` requires `RpcMode::AllMethodsEnabled`, but ordinary explorer mode only selects `RpcMode::BlockExplorerEnabled`.
+The legacy detailed-explorer key was collapsed to ordinary `explorer` mode while `/queryblocksdetailed` still required `RpcMode::AllMethodsEnabled`. Ordinary explorer therefore could not serve the endpoint.
 
-Development commit `6d82f8f278cfa9c8a07375eb34b068f4fa4638ae` restores a distinct `explorer-detailed` mode, maps legacy `enable-blockexplorer-detailed: true` to it, and selects `AllMethodsEnabled` for the RPC server. The correction was pushed to `derogold/derogold-core` `development` and the remote exact head was verified.
+The final correction deliberately avoids another RPC mode: `/queryblocksdetailed` now requires `RpcMode::BlockExplorerEnabled`, alongside the other explorer endpoints. The obsolete `enable-blockexplorer-detailed` parser alias was removed. Signaling now uses only `daemon-mode: explorer`; both legacy explorer keys were removed from its JSON.
+
+Development commits `c247a2a35e9c46a7172ed89591e5824c5aaa5cd7` and `ae33a5d79f2104d4a3f50296630ace54150b567b` implement that final design. Remote `development` exact head was verified at `ae33a5d7`.
 
 ## Verification and signaling cutover
 
 - Full incremental build: PASS.
 - CTest: 2/2 PASS.
-- Legacy JSON migration probe dumped `daemon-mode: explorer-detailed`.
-- Candidate binary SHA-256: `08ce0e9f55f792f597cd1d1c935b90be45a9dabe3b2590aeff60582a25d15079`.
-- Signaling image: `derogold-core-daemon:bcda-detailed-rpc-20261129`, image ID `sha256:47c25a4092b2a31a7a5162f7bdf80830c563d52f5a2b74a066cab70d505b3984`.
-- The retained config still resolved `automatic-db-compaction: false` and now resolved `daemon-mode: explorer-detailed` before cutover.
+- Ordinary explorer config probe resolved `daemon-mode: explorer`; the removed detailed alias alone leaves standard mode.
+- Final candidate binary SHA-256: `b548bf679262fb8690dc9371e324cc57083327c043aeb24f75cc3322c897433e`.
+- Final signaling image: `derogold-core-daemon:explorer-rpc-clean-20261129`, image ID `sha256:1473b1874733be9e471d5bc24cb540be23a91cb4f449bac67864b872cf5454cc`.
+- The cleaned config resolves `daemon-mode: explorer` and `automatic-db-compaction: false`; neither legacy explorer key remains.
 - After cutover the daemon reached synchronized height 2,999,466 with zero restarts.
 - BCDA resumed collection, saved 2,286 blocks through block 2,999,465, and emitted no new 403 after the replacement daemon became ready.
 
-The replaced container is retained as `derogold-core-daemon-rollback-20261129-bcda`; rollback material is under `/data1/derogold-core-build/deployments/bcda-detailed-rpc-20261129/` on signaling.
+Replacement containers and artifacts are retained under `/data1/derogold-core-build/deployments/` on signaling, including the final `explorer-rpc-clean-20261129` deployment.
 
 ## Existing data boundary
 
